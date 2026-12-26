@@ -8,6 +8,16 @@
 
 ![用 repofilm 生成的视频](../film.gif)
 
+## [试用版本视频](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
+粘贴 GitHub 发布页链接。可以编辑前三条不同的更新，若标签没有发布说明则自行填写。
+
+`github.com/owner/repo/releases/tag/v1.0.0`
+
+下载最长 8 秒的无声 GIF 用于 README，或下载完整 MP4。
+
+[![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
 ## 用法
 
 1. 打开 https://monlex13.github.io/repofilm/。
@@ -86,24 +96,25 @@
 
 ## 做不到的事
 
-- 只能做一种视频。没有编辑器，页面里不能改文字、颜色、顺序和音乐。
+- 最多编辑三条更新。修改仅在当前浏览器中生效，不会包含在链接中。
 - 没有旁白，也不会录制你的产品运行画面。
 - 只能读取公开仓库。
-- 未登录时，GitHub 每小时允许 60 次请求。一个视频用 5 次，所以每小时大约能做 12 个。
+- [GitHub API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) · `owner/repo` × 5 · `owner/repo/releases/tag/v1` × 3 / 4
 - 视频自带的文字是英文，例如 "contributors" 和 "Latest release"。
 - 竖屏视频里，较宽的图片右侧可能被裁掉。
-- 需要能用 WebCodecs 编码视频的浏览器。不支持 H.264 时会改用 VP9，有些播放器打不开。
+- MP4 · 需要能用 WebCodecs 编码视频的浏览器。不支持 H.264 时会改用 VP9，有些播放器打不开。
 - 文件里的音频是 AAC，不支持 AAC 时用 Opus。如果浏览器两种都无法编码，文件就没有声音。
 
-音乐由页面生成，不存在版权授权问题。
+发布前请确认文字和图片的使用权。
 
 ## 隐私
 
-页面向 GitHub API 请求仓库数据，并从 GitHub 的图片域名加载图片。我们没有自己的服务器。视频在你的电脑上生成。页面不存储任何数据。仓库名会出现在地址栏里，所以浏览器历史记录可能会保留它。
+页面向 GitHub API 请求仓库数据，并从 GitHub 的图片域名加载图片。我们没有自己的服务器。视频在你的电脑上生成。页面不存储任何数据。仓库名会出现在地址栏里，所以浏览器历史记录可能会保留它。 最多编辑三条更新。修改仅在当前浏览器中生效，不会包含在链接中。
 
 ## 工作原理
 
 - `repo.js` 通过 GitHub 公开 API 读取仓库，挑出视频需要的内容。
+- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
 - `film.js` 在 canvas 上绘制视频。每一帧只取决于时间，所以预览和导出的画面一致。
 - `sound.js` 生成配乐。
 - `export.js` 用 WebCodecs 以每秒 60 帧编码，再用 mp4-muxer 写出 MP4。

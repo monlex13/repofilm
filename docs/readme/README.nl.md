@@ -8,6 +8,16 @@ Plak een GitHub-link en krijg een launchvideo als MP4, gemaakt in je browser.
 
 ![Een film gemaakt met repofilm](../film.gif)
 
+## [Probeer een release](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
+Plak de link naar een GitHub-release. Bewerk de eerste drie verschillende punten of vul ze zelf in als de tag geen tekst heeft.
+
+`github.com/owner/repo/releases/tag/v1.0.0`
+
+Download een stille GIF van maximaal 8 seconden voor de README of de hele MP4.
+
+[![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
 ## Zo gebruik je het
 
 1. Open https://monlex13.github.io/repofilm/.
@@ -86,24 +96,25 @@ Wil je een film met een eigen verhaal, ontwerp of beeldmateriaal, gebruik dan ee
 
 ## Wat het niet kan
 
-- Het maakt één soort film. Er is geen editor, en je kunt op de pagina geen tekst, kleuren, volgorde of muziek aanpassen.
+- Bewerk tot drie wijzigingen. Je tekst blijft in de browser en staat niet in de link.
 - Het heeft geen voice-over en neemt niet op hoe je product in gebruik is.
 - Het leest alleen publieke repo's.
-- GitHub staat zonder inloggen 60 requests per uur toe. Een film kost er 5, dus dat zijn ongeveer 12 films per uur.
+- [GitHub API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) · `owner/repo` × 5 · `owner/repo/releases/tag/v1` × 3 / 4
 - De woorden die de film toevoegt, zoals "contributors" en "Latest release", zijn in het Engels.
 - In een staande film kan een brede afbeelding rechts worden afgesneden.
-- Het heeft een browser nodig die video kan encoden met WebCodecs. Waar H.264 niet beschikbaar is, gebruikt het VP9, dat sommige spelers niet kunnen openen.
+- MP4 · Het heeft een browser nodig die video kan encoden met WebCodecs. Waar H.264 niet beschikbaar is, gebruikt het VP9, dat sommige spelers niet kunnen openen.
 - Het geluid in het bestand is AAC, of Opus waar AAC niet beschikbaar is. Kan de browser geen van beide encoden, dan heeft het bestand geen geluid.
 
-De muziek wordt door de pagina gegenereerd, dus er zijn geen rechten om te regelen.
+Controleer voor publicatie de rechten op tekst en beeld.
 
 ## Privacy
 
-De pagina vraagt de repo op bij de API van GitHub en laadt afbeeldingen van de imagehosts van GitHub. Er is geen server van ons. De video wordt op je eigen computer gemaakt. De pagina slaat niets op. De naam van de repo komt in de adresbalk, dus je browsergeschiedenis kan die bewaren.
+De pagina vraagt de repo op bij de API van GitHub en laadt afbeeldingen van de imagehosts van GitHub. Er is geen server van ons. De video wordt op je eigen computer gemaakt. De pagina slaat niets op. De naam van de repo komt in de adresbalk, dus je browsergeschiedenis kan die bewaren. Bewerk tot drie wijzigingen. Je tekst blijft in de browser en staat niet in de link.
 
 ## Hoe het werkt
 
 - `repo.js` leest de repo via de publieke API van GitHub en kiest wat de film nodig heeft.
+- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
 - `film.js` tekent de film op een canvas. Een frame hangt alleen af van de tijd, dus de preview en de export tonen hetzelfde beeld.
 - `sound.js` genereert de soundtrack.
 - `export.js` encodet 60 frames per seconde met WebCodecs en schrijft de MP4 met mp4-muxer.

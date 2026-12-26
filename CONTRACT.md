@@ -1,8 +1,8 @@
 # repofilm
 
-Paste a GitHub link, get a launch video as an MP4. Everything runs in the visitor's browser: no server, no account, no key, no build step. Plain ES modules, no dependencies except vendor/mp4-muxer.mjs 5.2.2.
+Paste a GitHub link, get a launch video as an MP4 or a short GIF. Everything runs in the visitor's browser: no server, no account, no key, no build step. Plain ES modules, no dependencies except vendor/mp4-muxer.mjs 5.2.2.
 
-`load(name)` in repo.js returns this object. Every field is always present.
+`load(name, tag = "")` in repo.js returns this object. Every field is always present.
 
 | field | type | empty value |
 |---|---|---|
@@ -13,7 +13,7 @@ Paste a GitHub link, get a launch video as an MP4. Everything runs in the visito
 | install | string, one shell command, at most 64 characters | "" |
 | code | { language, lines: string[] }: a code sample from the README, 3 to 12 lines, each at most 64 characters | null |
 | topics | string[], at most 8 | [] |
-| release | { name, date }: the latest release, date is ISO | null |
+| release | { name, date }: the latest release for a project, date is ISO. Selected tags add changes (up to three editable strings) | null |
 | created | ISO date the repo was created | "" |
 | avatar, shot | HTMLImageElement | null |
 | faces | HTMLImageElement[], at most 24 | [] |

@@ -8,6 +8,16 @@ Cole um link do GitHub e receba um vídeo de lançamento em MP4, feito no seu na
 
 ![Um vídeo feito pelo repofilm](../film.gif)
 
+## [Testar com uma versão](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
+Cole o link de uma versão do GitHub. Edite os três primeiros itens diferentes ou escreva os seus se não houver notas.
+
+`github.com/owner/repo/releases/tag/v1.0.0`
+
+Baixe um GIF sem som de até 8 segundos para o README ou o MP4 completo.
+
+[![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
 ## Como usar
 
 1. Abra https://monlex13.github.io/repofilm/.
@@ -86,24 +96,25 @@ Se você quer um vídeo com roteiro, design ou gravações próprias, use uma da
 
 ## O que ele não faz
 
-- Ele faz um único tipo de vídeo. Não há editor, e não dá para mudar textos, cores, ordem ou música na página.
+- Edite até três alterações. Suas edições ficam no navegador e não entram no link.
 - Não tem narração e não grava o seu produto em uso.
 - Lê apenas repos públicos.
-- O GitHub permite 60 requisições por hora sem login. Um vídeo usa 5, o que dá cerca de 12 vídeos por hora.
+- [GitHub API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) · `owner/repo` × 5 · `owner/repo/releases/tag/v1` × 3 / 4
 - As palavras que o vídeo acrescenta, como "contributors" e "Latest release", ficam em inglês.
 - Em um vídeo vertical, uma imagem larga pode ser cortada à direita.
-- Precisa de um navegador que consiga codificar vídeo com WebCodecs. Onde H.264 não está disponível, usa VP9, que alguns players não abrem.
+- MP4 · Precisa de um navegador que consiga codificar vídeo com WebCodecs. Onde H.264 não está disponível, usa VP9, que alguns players não abrem.
 - O som do arquivo é AAC, ou Opus onde AAC não está disponível. Se o navegador não conseguir codificar nenhum dos dois, o arquivo fica sem som.
 
-A música é gerada pela própria página, então não há direitos autorais para resolver.
+Confira os direitos sobre os textos e as imagens antes de publicar.
 
 ## Privacidade
 
-A página consulta o repo na API do GitHub e carrega imagens dos hosts de imagens do GitHub. Não há nenhum servidor nosso. O vídeo é feito no seu computador. A página não armazena nada. O nome do repo vai para a barra de endereços, então ele pode ficar no histórico do navegador.
+A página consulta o repo na API do GitHub e carrega imagens dos hosts de imagens do GitHub. Não há nenhum servidor nosso. O vídeo é feito no seu computador. A página não armazena nada. O nome do repo vai para a barra de endereços, então ele pode ficar no histórico do navegador. Edite até três alterações. Suas edições ficam no navegador e não entram no link.
 
 ## Como funciona
 
 - `repo.js` lê o repo pela API pública do GitHub e escolhe o que o vídeo precisa.
+- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
 - `film.js` desenha o vídeo em um canvas. Cada frame depende só do tempo, então a prévia e a exportação mostram a mesma imagem.
 - `sound.js` gera a trilha sonora.
 - `export.js` codifica 60 frames por segundo com WebCodecs e grava o MP4 com mp4-muxer.

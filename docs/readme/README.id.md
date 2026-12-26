@@ -8,6 +8,16 @@ Tempel link GitHub dan dapatkan video peluncuran berupa MP4, dibuat langsung di 
 
 ![Video buatan repofilm](../film.gif)
 
+## [Coba contoh rilis](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
+Tempel tautan rilis GitHub. Edit tiga poin pertama yang berbeda atau isi sendiri jika tag tidak memiliki catatan.
+
+`github.com/owner/repo/releases/tag/v1.0.0`
+
+Unduh GIF tanpa suara hingga 8 detik untuk README atau MP4 lengkap.
+
+[![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
 ## Cara pakai
 
 1. Buka https://monlex13.github.io/repofilm/.
@@ -86,24 +96,25 @@ Kalau Anda ingin video dengan cerita, desain, atau rekaman sendiri, pakai salah 
 
 ## Yang tidak bisa dilakukan
 
-- Hanya membuat satu jenis video. Tidak ada editor, dan teks, warna, urutan, atau musik tidak bisa diubah di halaman.
+- Edit hingga tiga perubahan. Hasil edit hanya ada di peramban dan tidak disertakan dalam tautan.
 - Tidak ada voiceover dan tidak merekam produk Anda saat dipakai.
 - Hanya membaca repo publik.
-- GitHub membatasi 60 request per jam tanpa login. Satu video butuh 5, jadi sekitar 12 video per jam.
+- [GitHub API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) · `owner/repo` × 5 · `owner/repo/releases/tag/v1` × 3 / 4
 - Kata-kata yang ditambahkan ke video, seperti "contributors" dan "Latest release", berbahasa Inggris.
 - Di video vertikal, gambar yang lebar bisa terpotong di sisi kanan.
-- Butuh browser yang bisa meng-encode video dengan WebCodecs. Kalau H.264 tidak tersedia, dipakai VP9, yang tidak bisa dibuka sebagian player.
+- MP4 · Butuh browser yang bisa meng-encode video dengan WebCodecs. Kalau H.264 tidak tersedia, dipakai VP9, yang tidak bisa dibuka sebagian player.
 - Audio di file berformat AAC, atau Opus kalau AAC tidak tersedia. Kalau browser tidak bisa meng-encode keduanya, file-nya tanpa suara.
 
-Musiknya dibuat oleh halaman itu sendiri, jadi tidak ada urusan hak cipta.
+Periksa hak atas teks dan gambar sebelum menerbitkan.
 
 ## Privasi
 
-Halaman ini meminta data repo ke API GitHub dan memuat gambar dari host gambar GitHub. Tidak ada server milik kami. Video dibuat di komputer Anda. Halaman ini tidak menyimpan apa pun. Nama repo masuk ke address bar, jadi mungkin tersimpan di riwayat browser.
+Halaman ini meminta data repo ke API GitHub dan memuat gambar dari host gambar GitHub. Tidak ada server milik kami. Video dibuat di komputer Anda. Halaman ini tidak menyimpan apa pun. Nama repo masuk ke address bar, jadi mungkin tersimpan di riwayat browser. Edit hingga tiga perubahan. Hasil edit hanya ada di peramban dan tidak disertakan dalam tautan.
 
 ## Cara kerjanya
 
 - `repo.js` membaca repo dari API publik GitHub dan memilih apa yang dibutuhkan untuk video.
+- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
 - `film.js` menggambar video di canvas. Isi frame hanya bergantung pada waktu, jadi preview dan hasil ekspor menampilkan gambar yang sama.
 - `sound.js` membuat soundtrack.
 - `export.js` meng-encode 60 frame per detik dengan WebCodecs dan menulis MP4 dengan mp4-muxer.

@@ -6,6 +6,57 @@ export function parse(text) {
   return match && `${match[1]}/${match[2]}`;
 }
 
+// A release URL must never silently become a film about a different version.
+export function target(text) {
+  const name = parse(text);
+  if (!name || name.split("/").some((part) => /^\.+$/.test(part))) return null;
+  const path = text.trim().split(/[?#]/)[0].replace(/^(?:https?:\/\/)?(?:www\.)?github\.com\//i, "");
+  const suffix = path.split("/").slice(2).join("/");
+  if (!/^releases\/tag(?:\/|$)/.test(suffix)) return { name, tag: "" };
+  try {
+    const tag = decodeURIComponent(suffix.slice("releases/tag/".length).replace(/\/$/, ""));
+    if (!tag || tag.length > 255 || /[\s\\\x00-\x1f\x7f]/.test(tag) || tag.split("/").some((part) => !part || /^\.+$/.test(part))) return null;
+    return { name, tag };
+  } catch {
+    return null;
+  }
+}
+
+export function highlights(body) {
+  const { prose } = split((body || "").slice(0, 32000));
+  const bullets = [], paragraphs = [];
+  for (const raw of prose.split("\n")) {
+    const line = raw.trim();
+    if (!line || /^(?:#|>|<|\||---|!\[|\[?https?:|[*_ ]*full changelog\b)/i.test(line)) continue;
+    const bullet = /^(?:[-*+]|\d+[.)])\s+/;
+    const item = plain(line.slice(0, 500).replace(bullet, ""))
+      .replace(/\s+by @[\w-]+(?:\s+in\s+.*)?$/i, "").replace(/\s*https?:\/\/\S+/g, "").trim();
+    if (item.length < 4) continue;
+    const chars = Array.from(item);
+    const short = chars.length > 96 ? chars.slice(0, 95).join("").trimEnd() + "…" : item;
+    (bullet.test(line) ? bullets : paragraphs).push(short);
+  }
+  return [...new Set(bullets.length ? bullets : paragraphs)].slice(0, 3);
+}
+
+async function version(name, tag) {
+  const encoded = encodeURIComponent(tag);
+  try {
+    const data = await get(`${name}/releases/tags/${encoded}`);
+    return { name: data.tag_name, date: data.published_at || "", changes: highlights(data.body) };
+  } catch (error) {
+    if (error.message !== "missing") throw error;
+    // A Git tag may exist without a GitHub Release. Leave the text to the author.
+    try {
+      await get(`${name}/git/ref/tags/${encoded}`);
+    } catch (cause) {
+      if (cause.message === "missing") throw new Error("noTag");
+      throw cause;
+    }
+    return { name: tag, date: "", changes: [] };
+  }
+}
+
 async function get(path) {
   const response = await fetch(API + path, { headers: { Accept: "application/vnd.github+json" } });
   if (response.ok) return response.json();
@@ -181,9 +232,11 @@ function decode(file) {
   }
 }
 
-export async function load(name) {
+export async function load(name, tag = "") {
   const repo = await get(name);
-  const [languages, people, file, latest] = await Promise.all([
+  const [languages, people, file, latest] = await Promise.all(tag ? [
+    optional(`${name}/languages`), null, null, version(name, tag),
+  ] : [
     optional(`${name}/languages`), optional(`${name}/contributors?per_page=24`), optional(`${name}/readme`), optional(`${name}/releases/latest`),
   ]);
   const readme = decode(file);
@@ -191,7 +244,7 @@ export async function load(name) {
   const listed = Array.isArray(people) ? people : [];
   const crowd = listed.filter((p) => p.type === "User");
   const [avatar, faces, shots] = await Promise.all([
-    image(repo.owner.avatar_url + "&s=400"),
+    tag ? null : image(repo.owner.avatar_url + "&s=400"),
     Promise.all(crowd.slice(0, 24).map((p) => image(p.avatar_url + "&s=160"))),
     Promise.all(pictures(readme, repo.full_name, repo.default_branch).map(image)),
   ]);
@@ -202,7 +255,7 @@ export async function load(name) {
     features: features(readme), install: install(readme, repo.name, repo.owner.login), code: codeSample(readme),
     license: repo.license?.spdx_id !== "NOASSERTION" ? repo.license?.spdx_id || "" : "",
     topics: (repo.topics || []).slice(0, 8),
-    release: latest?.tag_name ? { name: latest.tag_name, date: latest.published_at || latest.created_at || "" } : null,
+    release: tag ? latest : latest?.tag_name ? { name: latest.tag_name, date: latest.published_at || latest.created_at || "" } : null,
     created: Date.now() - Date.parse(repo.created_at) > 366 * 864e5 ? repo.created_at : "", // young repos have no age to show
     avatar, faces: faces.filter(Boolean), crowd: crowd.length, more: listed.length === 24,
     shot: shots.find((s) => s && s.naturalWidth >= 600 && s.naturalHeight >= 280 && s.naturalWidth / s.naturalHeight < 3.2 && s.naturalWidth / s.naturalHeight > 0.8) || null,

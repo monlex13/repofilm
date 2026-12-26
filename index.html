@@ -28,6 +28,7 @@ form button { margin: .5rem 0 .5rem 1rem; }
 button:disabled { opacity: .4; cursor: default; }
 :focus-visible { outline: 3px solid #ff5a1f; outline-offset: 3px; }
 #status { margin: 0; min-height: 1.5em; }
+#status:empty { display: none; }
 #stage { display: none; flex-direction: column; gap: 1.25rem; }
 #stage.on { display: flex; }
 .on ~ .intro, body:has(#stage.on) h1 { display: none; }
@@ -38,6 +39,22 @@ select { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
 .quiet { background: none; color: inherit; padding: .4rem 0; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; }
 .quiet[aria-pressed=true] { font-weight: 700; text-decoration-thickness: 3px; }
+#sample { align-self: flex-start; margin-top: -1rem; }
+#stage.on ~ #sample { display: none; }
+#notes { border: 0; padding: 0; margin: 0; min-width: 0; width: min(100%, 56rem); }
+#notes legend { padding: 0; font-size: 1rem; }
+#notes textarea { font: inherit; resize: vertical; color: inherit; background: transparent; border: 0; display: block; min-height: 3.4rem; width: 100%; font-size: 1.05rem; padding: .5rem; border-bottom: 1px solid #999; }
+#notes textarea:focus { border-color: #ff5a1f; }
+#gif { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+@media (max-width: 38rem) {
+  body { gap: 1.2rem; padding: 1rem; }
+  header span { font-size: .95rem; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+  form { flex-wrap: wrap; }
+  form input { min-width: 100%; }
+  form button { margin: 0 0 .4rem; }
+  .bar { gap: .5rem 1rem; }
+  #sample { margin-top: 0; }
+}
 </style>
 </head>
 <body>
@@ -49,15 +66,24 @@ select { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <canvas id="screen" aria-label="Video preview. Click to pause or play."></canvas>
   <div class="bar">
     <button id="save" data-word="save">Download MP4</button>
+    <button id="gif" data-word="gif">Download GIF</button>
     <button class="quiet" id="wide" data-word="wide" aria-pressed="true">Wide</button>
     <button class="quiet" id="tall" data-word="tall" aria-pressed="false">Vertical</button>
     <button class="quiet" id="sound" data-word="sound" aria-pressed="false">Sound</button>
     <button class="quiet" id="share" data-word="share">Copy link to this film</button>
   </div>
+  <fieldset id="notes" hidden>
+    <legend data-word="edit"></legend>
+    <textarea rows="2" maxlength="96" dir="auto" aria-label="1" autocomplete="off"></textarea>
+    <textarea rows="2" maxlength="96" dir="auto" aria-label="2" autocomplete="off"></textarea>
+    <textarea rows="2" maxlength="96" dir="auto" aria-label="3" autocomplete="off"></textarea>
+  </fieldset>
 </section>
+<button id="sample" class="quiet" data-word="sample">Try a release</button>
 <script type="module">
-import { parse, load } from "./repo.js";
+import { target, load } from "./repo.js";
 import { film } from "./film.js";
+import { gif } from "./gif.js";
 import { encode } from "./export.js";
 import { soundtrack } from "./sound.js";
 import { NAMES, WORDS, choose } from "./words.js";
@@ -72,7 +98,7 @@ $("language").append(...Object.entries(NAMES).map(([tag, name]) => new Option(na
 $("language").onchange = (event) => { speak(event.target.value); };
 speak(choose(navigator.languages));
 const ctx = $("screen").getContext("2d", { alpha: false });
-let repo, movie, size = [1920, 1080], began = 0, paused = null, busy = false, turn = 0, audio, voice, loud = false;
+let repo, movie, size = [1920, 1080], began = 0, paused = null, busy = false, audio, voice, loud = false;
 
 function cut() {
   movie = film(repo, ...size);
@@ -99,35 +125,80 @@ function play(now) {
 requestAnimationFrame(play);
 
 async function make(text) {
-  const name = parse(text), mine = ++turn;
-  if (!name) return say(word.paste);
+  if (busy || $("go").disabled) return;
+  movie = null;
+  listen();
+  $("stage").classList.remove("on");
+  const parsed = target(text);
+  if (!parsed) return say(word.paste);
+  const { name, tag } = parsed;
   $("go").disabled = true; say(word.reading);
   try {
-    const [found] = await Promise.all([load(name), document.fonts.load("700 40px Film"), document.fonts.load("500 40px Film"), document.fonts.load("500 40px FilmMono")]);
-    if (mine !== turn) return;
-    repo = found; cut(); $("stage").classList.add("on"); say("");
-    history.replaceState(null, "", "#" + repo.full); document.title = `${repo.name}, the film`;
+    const [found] = await Promise.all([load(name, tag), document.fonts.load("700 40px Film"), document.fonts.load("500 40px Film"), document.fonts.load("500 40px FilmMono")]);
+    repo = found;
+    $("notes").hidden = !tag;
+    for (const [i, field] of fields.entries()) field.value = repo.release?.changes?.[i] || "";
+    $("share").dataset.word = tag ? "original" : "share";
+    $("share").textContent = word[$("share").dataset.word];
+    cut(); $("stage").classList.add("on"); say("");
+    history.replaceState(null, "", "#" + repo.full + (tag ? "/releases/tag/" + encodeURIComponent(tag) : ""));
+    document.title = tag ? `${repo.name} ${tag}` : `${repo.name}, the film`;
   } catch (error) { say(error instanceof TypeError ? word.offline : word[error.message] || error.message); }
   finally { $("go").disabled = false; }
 }
+const fields = Array.from($("notes").querySelectorAll("textarea"));
+$("notes").oninput = () => {
+  repo.release.changes = fields.map((field) => field.value.trim()).filter(Boolean);
+  cut();
+  say("");
+};
+$("sample").onclick = () => {
+  if ($("go").disabled) return;
+  $("link").value = "github.com/monlex13/use-by/releases/tag/v0.3.0";
+  make($("link").value);
+};
 $("form").onsubmit = (event) => { event.preventDefault(); if (!busy) make($("link").value); };
 $("screen").onclick = () => { const now = performance.now(); if (paused === null) paused = Math.min(((now - began) / 1000) % (movie.seconds + 1), movie.seconds - 0.001); else { began = now - paused * 1000; paused = null; } listen(); };
 for (const [id, shape] of [["wide", [1920, 1080]], ["tall", [1080, 1920]]]) $(id).onclick = () => {
-  if (busy) return;
+  if (busy || !movie) return;
   size = shape; cut(); $("wide").setAttribute("aria-pressed", id === "wide"); $("tall").setAttribute("aria-pressed", id === "tall");
 };
 $("sound").onclick = async () => { loud = !loud; $("sound").setAttribute("aria-pressed", loud); audio ??= new AudioContext(); await audio.resume(); listen(); };
 $("share").onclick = async () => { try { await navigator.clipboard.writeText(location.href); say(word.copied); } catch { say(word.bar); } };
-$("save").onclick = async () => {
-  if (busy) return;
-  busy = true; listen(); $("save").disabled = $("go").disabled = true;
+async function download(format) {
+  if (busy || $("go").disabled || !movie) return;
+  const button = format === "gif" ? $("gif") : $("save");
+  const controls = [$("gif"), $("save"), $("go"), $("language"), $("notes"), $("tall"), $("wide")];
+  busy = true;
+  listen();
+  for (const control of controls) control.disabled = true;
+  const progress = (x) => { button.textContent = `${Math.round(x * 100)}%`; };
   try {
-    const file = await encode(movie, ...size, (x) => { $("save").textContent = `${Math.round(x * 100)}%`; });
-    const link = document.createElement("a"); link.href = URL.createObjectURL(file); link.download = `${repo.name}.mp4`; link.click(); setTimeout(() => URL.revokeObjectURL(link.href), 60000); say("");
-  } catch (error) { say(word[error.message] || error.message); }
-  busy = false; $("save").disabled = $("go").disabled = false; $("save").textContent = word.save; began = performance.now(); listen();
-};
-if (location.hash.length > 3) { $("link").value = "github.com/" + decodeURIComponent(location.hash.slice(1)); make($("link").value); }
+    const small = size.map((n) => n / 3);
+    const file = format === "gif" ? await gif(film(repo, ...small), ...small, progress) : await encode(movie, ...size, progress);
+    const link = document.createElement("a");
+    const suffix = repo.release?.changes ? "-" + repo.release.name.replace(/[^\w.-]/g, "-").slice(0, 60) : "";
+    link.href = URL.createObjectURL(file);
+    link.download = `${repo.name}${suffix}.${format}`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    say("");
+  } catch (error) {
+    say(word[error.message] || error.message);
+  } finally {
+    busy = false;
+    for (const control of controls) control.disabled = false;
+    button.textContent = word[button.dataset.word];
+    began = performance.now();
+    listen();
+  }
+}
+$("save").onclick = () => download("mp4");
+$("gif").onclick = () => download("gif");
+if (location.hash.length > 3) {
+  $("link").value = "github.com/" + location.hash.slice(1);
+  make($("link").value);
+}
 </script>
 </body>
 </html>

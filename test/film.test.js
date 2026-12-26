@@ -48,6 +48,10 @@ const empty = {
 
 const repos = {
   "a full repo": full,
+  "a selected release": {
+    ...full,
+    release: { name: "test/v1.1", changes: ["A".repeat(96), "更快的安装过程", "تصدير الفيديو"] },
+  },
   "an empty repo": empty,
   "a one-word 100-character name": { ...full, name: "a".repeat(100), full: `monlex13/${"a".repeat(100)}` },
   "a Chinese description": { ...full, about: "粘贴一个链接，就能得到一段发布视频。全部在浏览器里完成，不需要账号，也不需要密钥。" },

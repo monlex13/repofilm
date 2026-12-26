@@ -8,6 +8,16 @@ Wklej link do GitHuba i dostań film na premierę w MP4, zrobiony w twojej przeg
 
 ![Film zrobiony przez repofilm](../film.gif)
 
+## [Wypróbuj na przykładzie wydania](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
+Wklej link do wydania GitHub. Zmień pierwsze trzy różne punkty lub wpisz je samodzielnie, jeśli brakuje opisu.
+
+`github.com/owner/repo/releases/tag/v1.0.0`
+
+Pobierz GIF bez dźwięku do 8 sekund na stronę README lub pełny MP4.
+
+[![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
 ## Jak używać
 
 1. Otwórz https://monlex13.github.io/repofilm/.
@@ -86,24 +96,25 @@ Jeśli chcesz film z własną historią, designem lub nagraniami, użyj jednego 
 
 ## Czego nie potrafi
 
-- Robi jeden rodzaj filmu. Nie ma edytora i na stronie nie można zmienić tekstu, kolorów, kolejności ani muzyki.
+- Edytuj do trzech zmian. Poprawki zostają w przeglądarce i nie trafiają do linku.
 - Nie ma lektora i nie nagrywa twojego produktu w działaniu.
 - Czyta tylko publiczne repo.
-- GitHub pozwala na 60 zapytań na godzinę bez logowania. Jeden film zużywa 5, więc daje to około 12 filmów na godzinę.
+- [GitHub API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) · `owner/repo` × 5 · `owner/repo/releases/tag/v1` × 3 / 4
 - Słowa dodawane przez film, takie jak "contributors" i "Latest release", są po angielsku.
 - W pionowym filmie szeroki obraz może zostać przycięty z prawej strony.
-- Wymaga przeglądarki, która umie kodować wideo przez WebCodecs. Gdy H.264 nie jest dostępny, używa VP9, którego niektóre odtwarzacze nie otworzą.
+- MP4 · Wymaga przeglądarki, która umie kodować wideo przez WebCodecs. Gdy H.264 nie jest dostępny, używa VP9, którego niektóre odtwarzacze nie otworzą.
 - Dźwięk w pliku jest w AAC albo w Opus, gdy AAC nie jest dostępny. Jeśli przeglądarka nie umie zakodować żadnego z nich, plik nie ma dźwięku.
 
-Muzykę generuje sama strona, więc nie trzeba załatwiać żadnych praw.
+Przed publikacją sprawdź prawa do tekstów i obrazów.
 
 ## Prywatność
 
-Strona pobiera dane repo z API GitHuba i ładuje obrazy z hostów obrazów GitHuba. Nie mamy żadnego własnego serwera. Film powstaje na twoim komputerze. Strona niczego nie zapisuje. Nazwa repo trafia do paska adresu, więc może zostać w historii przeglądarki.
+Strona pobiera dane repo z API GitHuba i ładuje obrazy z hostów obrazów GitHuba. Nie mamy żadnego własnego serwera. Film powstaje na twoim komputerze. Strona niczego nie zapisuje. Nazwa repo trafia do paska adresu, więc może zostać w historii przeglądarki. Edytuj do trzech zmian. Poprawki zostają w przeglądarce i nie trafiają do linku.
 
 ## Jak to działa
 
 - `repo.js` czyta repo przez publiczne API GitHuba i wybiera to, czego potrzebuje film.
+- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
 - `film.js` rysuje film na canvasie. Klatka zależy tylko od czasu, więc podgląd i eksport pokazują ten sam obraz.
 - `sound.js` generuje ścieżkę dźwiękową.
 - `export.js` koduje 60 klatek na sekundę przez WebCodecs i zapisuje MP4 przy użyciu mp4-muxer.

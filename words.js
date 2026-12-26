@@ -40,7 +40,12 @@ export const WORDS = {
     "offline": "GitHub can't be reached. Check the connection.",
     "missing": "GitHub has no public repo with this name.",
     "limit": "GitHub allows 60 requests an hour without signing in, and they are used up. Try again later.",
-    "encoder": "This browser can't make video files. Use a current Chrome, Edge, Safari or Firefox."
+    "encoder": "This browser can't make video files. Use a current Chrome, Edge, Safari or Firefox.",
+    "gif": "Download GIF",
+    "sample": "Try a release",
+    "edit": "Edit up to three changes. Your edits stay in this browser and are left out of the link.",
+    "original": "Copy original release link",
+    "noTag": "This tag was not found."
   },
   "zh-CN": {
     "title": "给任意 GitHub 仓库做发布视频",
@@ -58,7 +63,12 @@ export const WORDS = {
     "offline": "无法连接 GitHub，请检查网络。",
     "missing": "GitHub 上没有这个名称的公开仓库。",
     "limit": "GitHub 未登录时每小时允许 60 次请求，现已用完。请稍后再试。",
-    "encoder": "此浏览器无法生成视频文件。请使用新版 Chrome、Edge、Safari 或 Firefox。"
+    "encoder": "此浏览器无法生成视频文件。请使用新版 Chrome、Edge、Safari 或 Firefox。",
+    "gif": "下载 GIF",
+    "sample": "试用版本视频",
+    "edit": "最多编辑三条更新。修改仅在当前浏览器中生效，不会包含在链接中。",
+    "original": "复制原视频链接",
+    "noTag": "找不到此版本。"
   },
   "zh-TW": {
     "title": "幫任何 GitHub repo 做發布影片",
@@ -76,7 +86,12 @@ export const WORDS = {
     "offline": "無法連上 GitHub，請檢查網路連線。",
     "missing": "GitHub 上沒有這個名稱的公開 repo。",
     "limit": "未登入時 GitHub 每小時允許 60 個請求，目前已用完。請稍後再試。",
-    "encoder": "這個瀏覽器無法製作影片檔。請使用新版的 Chrome、Edge、Safari 或 Firefox。"
+    "encoder": "這個瀏覽器無法製作影片檔。請使用新版的 Chrome、Edge、Safari 或 Firefox。",
+    "gif": "下載 GIF",
+    "sample": "試用版本影片",
+    "edit": "最多編輯三項更新。修改僅在目前的瀏覽器中生效，不會包含在連結中。",
+    "original": "複製原影片連結",
+    "noTag": "找不到此版本。"
   },
   "ja": {
     "title": "どの GitHub リポジトリでも紹介動画を作成",
@@ -94,7 +109,12 @@ export const WORDS = {
     "offline": "GitHub に接続できません。ネットワークを確認してください。",
     "missing": "この名前の公開リポジトリは GitHub にありません。",
     "limit": "サインインなしの GitHub のリクエスト上限（1 時間に 60 回）に達しました。時間をおいて再度お試しください。",
-    "encoder": "このブラウザでは動画ファイルを作成できません。最新の Chrome、Edge、Safari、Firefox を使ってください。"
+    "encoder": "このブラウザでは動画ファイルを作成できません。最新の Chrome、Edge、Safari、Firefox を使ってください。",
+    "gif": "GIF をダウンロード",
+    "sample": "リリース動画を試す",
+    "edit": "変更点を3つまで編集できます。編集内容はこのブラウザー内に留まり、リンクには含まれません。",
+    "original": "元の動画のリンクをコピー",
+    "noTag": "指定のタグが見つかりません。"
   },
   "ko": {
     "title": "어떤 GitHub 저장소든 출시 영상으로",
@@ -112,7 +132,12 @@ export const WORDS = {
     "offline": "GitHub에 연결할 수 없습니다. 네트워크 연결을 확인하세요.",
     "missing": "GitHub에 이 이름의 공개 저장소가 없습니다.",
     "limit": "로그인하지 않으면 GitHub 요청은 시간당 60회까지인데, 모두 사용했습니다. 나중에 다시 시도하세요.",
-    "encoder": "이 브라우저에서는 영상 파일을 만들 수 없습니다. 최신 Chrome, Edge, Safari 또는 Firefox를 사용하세요."
+    "encoder": "이 브라우저에서는 영상 파일을 만들 수 없습니다. 최신 Chrome, Edge, Safari 또는 Firefox를 사용하세요.",
+    "gif": "GIF 다운로드",
+    "sample": "릴리스 영상 예시 보기",
+    "edit": "변경 사항을 최대 3개까지 편집하세요. 수정 사항은 브라우저에만 남으며 링크에 포함되지 않습니다.",
+    "original": "원본 영상 링크 복사",
+    "noTag": "태그를 찾을 수 없습니다."
   },
   "es": {
     "title": "Un video de lanzamiento para cualquier repo de GitHub",
@@ -130,7 +155,12 @@ export const WORDS = {
     "offline": "No se puede conectar con GitHub. Revisa la conexión.",
     "missing": "GitHub no tiene ningún repo público con este nombre.",
     "limit": "GitHub permite 60 peticiones por hora sin iniciar sesión y ya se han agotado. Inténtalo más tarde.",
-    "encoder": "Este navegador no puede crear archivos de video. Usa una versión actual de Chrome, Edge, Safari o Firefox."
+    "encoder": "Este navegador no puede crear archivos de video. Usa una versión actual de Chrome, Edge, Safari o Firefox.",
+    "gif": "Descargar GIF",
+    "sample": "Probar con una versión",
+    "edit": "Edita hasta tres cambios. Tus textos se quedan en el navegador y no se incluyen en el enlace.",
+    "original": "Copiar enlace al vídeo original",
+    "noTag": "No se encontró esa versión."
   },
   "pt-BR": {
     "title": "Um vídeo de lançamento para qualquer repo do GitHub",
@@ -148,7 +178,12 @@ export const WORDS = {
     "offline": "Não foi possível acessar o GitHub. Verifique a conexão.",
     "missing": "O GitHub não tem nenhum repo público com esse nome.",
     "limit": "O GitHub permite 60 requisições por hora sem login, e elas acabaram. Tente de novo mais tarde.",
-    "encoder": "Este navegador não consegue criar arquivos de vídeo. Use uma versão atual do Chrome, Edge, Safari ou Firefox."
+    "encoder": "Este navegador não consegue criar arquivos de vídeo. Use uma versão atual do Chrome, Edge, Safari ou Firefox.",
+    "gif": "Baixar GIF",
+    "sample": "Testar com uma versão",
+    "edit": "Edite até três alterações. Suas edições ficam no navegador e não entram no link.",
+    "original": "Copiar link do vídeo original",
+    "noTag": "Versão não encontrada."
   },
   "fr": {
     "title": "Une vidéo de lancement pour n'importe quel repo GitHub",
@@ -166,7 +201,12 @@ export const WORDS = {
     "offline": "Impossible de joindre GitHub. Vérifiez la connexion.",
     "missing": "GitHub n'a aucun repo public portant ce nom.",
     "limit": "GitHub autorise 60 requêtes par heure sans connexion, et elles sont épuisées. Réessayez plus tard.",
-    "encoder": "Ce navigateur ne peut pas créer de fichiers vidéo. Utilisez une version récente de Chrome, Edge, Safari ou Firefox."
+    "encoder": "Ce navigateur ne peut pas créer de fichiers vidéo. Utilisez une version récente de Chrome, Edge, Safari ou Firefox.",
+    "gif": "Télécharger le GIF",
+    "sample": "Essayer avec une version",
+    "edit": "Modifiez jusqu’à trois nouveautés. Vos textes restent dans le navigateur et sont exclus du lien.",
+    "original": "Copier le lien de la vidéo initiale",
+    "noTag": "Version introuvable."
   },
   "it": {
     "title": "Un video di lancio per qualsiasi repo GitHub",
@@ -184,7 +224,12 @@ export const WORDS = {
     "offline": "Impossibile raggiungere GitHub. Controlla la connessione.",
     "missing": "GitHub non ha nessun repo pubblico con questo nome.",
     "limit": "GitHub consente 60 richieste all'ora senza accesso, e sono finite. Riprova più tardi.",
-    "encoder": "Questo browser non può creare file video. Usa una versione aggiornata di Chrome, Edge, Safari o Firefox."
+    "encoder": "Questo browser non può creare file video. Usa una versione aggiornata di Chrome, Edge, Safari o Firefox.",
+    "gif": "Scarica GIF",
+    "sample": "Prova con una versione",
+    "edit": "Modifica fino a tre novità. Le modifiche restano nel browser e non sono incluse nel link.",
+    "original": "Copia link al video originale",
+    "noTag": "Versione non trovata."
   },
   "de": {
     "title": "Ein Launch-Video für jedes GitHub-Repo",
@@ -202,7 +247,12 @@ export const WORDS = {
     "offline": "GitHub ist nicht erreichbar. Prüf die Verbindung.",
     "missing": "Auf GitHub gibt es kein öffentliches Repo mit diesem Namen.",
     "limit": "GitHub erlaubt ohne Anmeldung 60 Anfragen pro Stunde, und die sind aufgebraucht. Versuch es später noch einmal.",
-    "encoder": "Dieser Browser kann keine Videodateien erzeugen. Nimm ein aktuelles Chrome, Edge, Safari oder Firefox."
+    "encoder": "Dieser Browser kann keine Videodateien erzeugen. Nimm ein aktuelles Chrome, Edge, Safari oder Firefox.",
+    "gif": "GIF laden",
+    "sample": "Eine Version ausprobieren",
+    "edit": "Bis zu drei Änderungen bearbeiten. Deine Texte bleiben im Browser und sind nicht im Link enthalten.",
+    "original": "Link zum Originalvideo kopieren",
+    "noTag": "Dieses Tag wurde nicht gefunden."
   },
   "nl": {
     "title": "Een launchvideo voor elke GitHub-repo",
@@ -220,7 +270,12 @@ export const WORDS = {
     "offline": "GitHub is niet bereikbaar. Controleer de verbinding.",
     "missing": "GitHub heeft geen publieke repo met deze naam.",
     "limit": "GitHub staat zonder inloggen 60 requests per uur toe, en die zijn op. Probeer het later opnieuw.",
-    "encoder": "Deze browser kan geen videobestanden maken. Gebruik een actuele Chrome, Edge, Safari of Firefox."
+    "encoder": "Deze browser kan geen videobestanden maken. Gebruik een actuele Chrome, Edge, Safari of Firefox.",
+    "gif": "GIF downloaden",
+    "sample": "Probeer een release",
+    "edit": "Bewerk tot drie wijzigingen. Je tekst blijft in de browser en staat niet in de link.",
+    "original": "Link naar de oorspronkelijke video kopiëren",
+    "noTag": "Versie niet gevonden."
   },
   "pl": {
     "title": "Film na premierę dla każdego repo z GitHuba",
@@ -238,7 +293,12 @@ export const WORDS = {
     "offline": "Nie można połączyć się z GitHubem. Sprawdź połączenie.",
     "missing": "GitHub nie ma publicznego repo o tej nazwie.",
     "limit": "GitHub pozwala na 60 zapytań na godzinę bez logowania i ten limit się wyczerpał. Spróbuj później.",
-    "encoder": "Ta przeglądarka nie umie tworzyć plików wideo. Użyj aktualnej wersji Chrome, Edge, Safari lub Firefox."
+    "encoder": "Ta przeglądarka nie umie tworzyć plików wideo. Użyj aktualnej wersji Chrome, Edge, Safari lub Firefox.",
+    "gif": "Pobierz GIF",
+    "sample": "Wypróbuj na przykładzie wydania",
+    "edit": "Edytuj do trzech zmian. Poprawki zostają w przeglądarce i nie trafiają do linku.",
+    "original": "Kopiuj link do oryginalnego filmu",
+    "noTag": "Nie znaleziono tej wersji."
   },
   "tr": {
     "title": "Her GitHub repo'su için bir lansman videosu",
@@ -256,7 +316,12 @@ export const WORDS = {
     "offline": "GitHub'a ulaşılamıyor. Bağlantınızı kontrol edin.",
     "missing": "GitHub'da bu adda public bir repo yok.",
     "limit": "GitHub giriş yapmadan saatte 60 isteğe izin veriyor ve bu hak doldu. Daha sonra tekrar deneyin.",
-    "encoder": "Bu tarayıcı video dosyası oluşturamıyor. Güncel bir Chrome, Edge, Safari veya Firefox kullanın."
+    "encoder": "Bu tarayıcı video dosyası oluşturamıyor. Güncel bir Chrome, Edge, Safari veya Firefox kullanın.",
+    "gif": "GIF indir",
+    "sample": "Bir sürüm deneyin",
+    "edit": "Üç değişikliği düzenleyebilirsiniz. Düzenlemeler tarayıcıda kalır ve bağlantıya eklenmez.",
+    "original": "Özgün videonun bağlantısını kopyala",
+    "noTag": "Bu sürüm bulunamadı."
   },
   "ru": {
     "title": "Ролик о любом проекте на GitHub",
@@ -274,7 +339,12 @@ export const WORDS = {
     "offline": "Не удается связаться с GitHub. Проверьте подключение.",
     "missing": "На GitHub нет публичного репозитория с таким именем.",
     "limit": "Без авторизации GitHub разрешает 60 запросов в час, и они закончились. Попробуйте позже.",
-    "encoder": "Этот браузер не умеет создавать видеофайлы. Откройте в свежем Chrome, Edge, Safari или Firefox."
+    "encoder": "Этот браузер не умеет создавать видеофайлы. Откройте в свежем Chrome, Edge, Safari или Firefox.",
+    "gif": "Скачать GIF",
+    "sample": "Пример ролика о версии",
+    "edit": "Можно изменить до трех пунктов. Правки видны только в этом окне и не попадут в ссылку.",
+    "original": "Скопировать ссылку на исходный ролик",
+    "noTag": "Такой версии нет."
   },
   "uk": {
     "title": "Ролик про запуск для будь-якого репозиторію на GitHub",
@@ -292,7 +362,12 @@ export const WORDS = {
     "offline": "Не вдається зв'язатися з GitHub. Перевірте з'єднання.",
     "missing": "На GitHub немає публічного репозиторію з такою назвою.",
     "limit": "Без авторизації GitHub дозволяє 60 запитів на годину, і вони вичерпані. Спробуйте пізніше.",
-    "encoder": "Цей браузер не вміє створювати відеофайли. Відкрийте в актуальному Chrome, Edge, Safari або Firefox."
+    "encoder": "Цей браузер не вміє створювати відеофайли. Відкрийте в актуальному Chrome, Edge, Safari або Firefox.",
+    "gif": "Завантажити GIF",
+    "sample": "Приклад відео про версію",
+    "edit": "Змініть до трьох пунктів. Правки видно лише тут, посилання їх не містить.",
+    "original": "Копіювати посилання на початкове відео",
+    "noTag": "Такої версії немає."
   },
   "id": {
     "title": "Video peluncuran untuk repo GitHub apa pun",
@@ -310,7 +385,12 @@ export const WORDS = {
     "offline": "GitHub tidak bisa dihubungi. Cek koneksi Anda.",
     "missing": "Tidak ada repo publik di GitHub dengan nama ini.",
     "limit": "GitHub membatasi 60 request per jam tanpa login, dan jatahnya sudah habis. Coba lagi nanti.",
-    "encoder": "Browser ini tidak bisa membuat file video. Pakai Chrome, Edge, Safari, atau Firefox versi terbaru."
+    "encoder": "Browser ini tidak bisa membuat file video. Pakai Chrome, Edge, Safari, atau Firefox versi terbaru.",
+    "gif": "Unduh GIF",
+    "sample": "Coba contoh rilis",
+    "edit": "Edit hingga tiga perubahan. Hasil edit hanya ada di peramban dan tidak disertakan dalam tautan.",
+    "original": "Salin tautan video asli",
+    "noTag": "Tag tidak ditemukan."
   },
   "vi": {
     "title": "Video ra mắt cho bất kỳ repo GitHub nào",
@@ -328,7 +408,12 @@ export const WORDS = {
     "offline": "Không kết nối được tới GitHub. Hãy kiểm tra mạng.",
     "missing": "GitHub không có repo public nào tên này.",
     "limit": "GitHub cho phép 60 request mỗi giờ khi không đăng nhập, và bạn đã dùng hết. Hãy thử lại sau.",
-    "encoder": "Trình duyệt này không tạo được file video. Hãy dùng Chrome, Edge, Safari hoặc Firefox bản mới."
+    "encoder": "Trình duyệt này không tạo được file video. Hãy dùng Chrome, Edge, Safari hoặc Firefox bản mới.",
+    "gif": "Tải GIF",
+    "sample": "Thử video bản phát hành",
+    "edit": "Sửa tối đa ba thay đổi. Nội dung sửa chỉ có trong trình duyệt và không nằm trong liên kết.",
+    "original": "Sao chép liên kết video gốc",
+    "noTag": "Không tìm thấy phiên bản."
   },
   "hi": {
     "title": "किसी भी GitHub repo के लिए लॉन्च वीडियो",
@@ -346,7 +431,12 @@ export const WORDS = {
     "offline": "GitHub से संपर्क नहीं हो पा रहा। कनेक्शन जाँचें।",
     "missing": "GitHub पर इस नाम का कोई public repo नहीं है।",
     "limit": "GitHub बिना साइन इन किए एक घंटे में 60 requests देता है, और वे खत्म हो चुकी हैं। कुछ देर बाद कोशिश करें।",
-    "encoder": "यह ब्राउज़र वीडियो फ़ाइल नहीं बना सकता। Chrome, Edge, Safari या Firefox का नया वर्शन इस्तेमाल करें।"
+    "encoder": "यह ब्राउज़र वीडियो फ़ाइल नहीं बना सकता। Chrome, Edge, Safari या Firefox का नया वर्शन इस्तेमाल करें।",
+    "gif": "GIF डाउनलोड करें",
+    "sample": "रिलीज़ का नमूना देखें",
+    "edit": "तीन बदलाव तक लिखें। संपादन केवल ब्राउज़र में रहेंगे और लिंक में शामिल नहीं होंगे।",
+    "original": "मूल वीडियो का लिंक कॉपी करें",
+    "noTag": "यह टैग नहीं मिला।"
   },
   "ar": {
     "title": "فيديو إطلاق لأي مستودع على GitHub",
@@ -364,7 +454,12 @@ export const WORDS = {
     "offline": "تعذر الوصول إلى GitHub. تحقق من الاتصال.",
     "missing": "لا يوجد على GitHub مستودع عام بهذا الاسم.",
     "limit": "يسمح GitHub بـ 60 طلبًا في الساعة دون تسجيل الدخول، وقد استُنفدت. حاول لاحقًا.",
-    "encoder": "لا يستطيع هذا المتصفح إنشاء ملفات فيديو. استخدم إصدارًا حديثًا من Chrome أو Edge أو Safari أو Firefox."
+    "encoder": "لا يستطيع هذا المتصفح إنشاء ملفات فيديو. استخدم إصدارًا حديثًا من Chrome أو Edge أو Safari أو Firefox.",
+    "gif": "تنزيل GIF",
+    "sample": "جرّب مثالاً لإصدار",
+    "edit": "عدّل حتى ثلاثة تغييرات. تبقى تعديلاتك في المتصفح ولا يشملها الرابط.",
+    "original": "نسخ رابط الفيديو الأصلي",
+    "noTag": "لم يتم العثور على هذا الإصدار."
   },
   "fa": {
     "title": "ویدیوی معرفی برای هر ریپوی GitHub",
@@ -382,7 +477,12 @@ export const WORDS = {
     "offline": "دسترسی به GitHub ممکن نیست. اتصال را بررسی کنید.",
     "missing": "ریپوی public با این نام در GitHub وجود ندارد.",
     "limit": "GitHub بدون ورود به حساب ساعتی 60 درخواست را مجاز می‌داند و این سهمیه تمام شده است. بعداً دوباره امتحان کنید.",
-    "encoder": "این مرورگر نمی‌تواند فایل ویدیویی بسازد. از نسخه‌ی به‌روز Chrome، Edge، Safari یا Firefox استفاده کنید."
+    "encoder": "این مرورگر نمی‌تواند فایل ویدیویی بسازد. از نسخه‌ی به‌روز Chrome، Edge، Safari یا Firefox استفاده کنید.",
+    "gif": "دانلود GIF",
+    "sample": "نمونه ویدیوی نسخه",
+    "edit": "تا سه تغییر را ویرایش کنید. ویرایش‌ها فقط در مرورگر می‌مانند و در پیوند نیستند.",
+    "original": "کپی پیوند ویدیوی اصلی",
+    "noTag": "این نسخه پیدا نشد."
   },
   "th": {
     "title": "วิดีโอเปิดตัวสำหรับ repo ใดก็ได้บน GitHub",
@@ -400,7 +500,12 @@ export const WORDS = {
     "offline": "เชื่อมต่อ GitHub ไม่ได้ โปรดตรวจสอบการเชื่อมต่อ",
     "missing": "ไม่พบ repo แบบ public ชื่อนี้บน GitHub",
     "limit": "GitHub ให้ส่ง request ได้ 60 ครั้งต่อชั่วโมงเมื่อไม่ได้ลงชื่อเข้าใช้ และใช้ครบแล้ว โปรดลองใหม่ภายหลัง",
-    "encoder": "เบราว์เซอร์นี้สร้างไฟล์วิดีโอไม่ได้ โปรดใช้ Chrome, Edge, Safari หรือ Firefox รุ่นปัจจุบัน"
+    "encoder": "เบราว์เซอร์นี้สร้างไฟล์วิดีโอไม่ได้ โปรดใช้ Chrome, Edge, Safari หรือ Firefox รุ่นปัจจุบัน",
+    "gif": "ดาวน์โหลด GIF",
+    "sample": "ลองดูวิดีโอรุ่นใหม่",
+    "edit": "แก้ไขได้สูงสุดสามรายการ ข้อความที่แก้ไขจะอยู่ในเบราว์เซอร์เท่านั้นและไม่รวมอยู่ในลิงก์",
+    "original": "คัดลอกลิงก์วิดีโอต้นฉบับ",
+    "noTag": "ไม่พบรุ่นนี้"
   }
 };
 

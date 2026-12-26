@@ -329,15 +329,63 @@ export function film(repo, width, height) {
 
   for (const key of ["people", "languages", "topics", "release", "code"]) if (total() > 22) scenes = scenes.filter((s) => s.key !== key);
 
+  // A selected tag gets its own sequence. Nothing from today's README is attributed to it.
+  const changes = repo.release?.changes;
+  if (changes) {
+    const end = scenes.at(-1), tag = clean(repo.release.name);
+    const notes = changes.map(clean).filter(Boolean).slice(0, 3);
+    const badge = (ctx, text, x, y, room) => {
+      const label = fit(ctx, text, room, 88 * unit, 46 * unit, { weight: 500, family: "FilmMono" });
+      stack(ctx, label, x, y);
+    };
+    scenes = [];
+    scene("version", 2.8, accent, (ctx, t, dx) => {
+      ctx.fillStyle = onAccent;
+      ctx.textBaseline = "alphabetic";
+      badge(ctx, repo.full, pad + dx, pad + 54 * unit, box * 0.9);
+      const step = box / 10;
+      for (let i = 0; i < 10; i++) {
+        const rise = 0.32 + 0.68 * ease((t - i * 0.065) / 0.72);
+        ctx.fillRect(pad + i * step, height * 0.48, step * 0.74, -rise * height * (0.04 + 0.18 * (i / 9) ** 2));
+      }
+      const title = fit(ctx, tag, box, height * 0.34, 340 * unit, { soft: true });
+      stack(ctx, title, pad + dx, height - pad - title.size * 0.12 - (1 - ease(t / 0.6)) * 52 * unit);
+    });
+    notes.forEach((text, i) => {
+      const fg = i % 2 ? INK : PAPER;
+      scene("change", 3.4 + Math.min(1.6, text.length / 60), i % 2 ? PAPER : INK, (ctx, t, dx) => {
+        ctx.fillStyle = fg;
+        ctx.textBaseline = "alphabetic";
+        badge(ctx, `${name} / ${tag}`, pad + dx, pad + 54 * unit, box * 0.8);
+        const size = 94 * unit;
+        ctx.fillStyle = accent;
+        ctx.fillRect(width - pad - size, pad - 16 * unit, size, size);
+        ctx.fillStyle = onAccent;
+        ctx.font = font(58 * unit);
+        write(ctx, String(i + 1), width - pad - size / 2 - ctx.measureText(String(i + 1)).width / 2, pad + 51 * unit);
+        ctx.fillStyle = fg;
+        const title = fit(ctx, text, box, height * 0.54, 160 * unit);
+        const y = height * 0.52 + title.size * (0.32 + (title.lines.length - 1) * 0.54);
+        stack(ctx, title, pad + dx, y + (1 - ease((t - 0.15) / 0.55)) * height * 0.19);
+        const span = (box + 16 * unit) / notes.length;
+        notes.forEach((_, j) => {
+          ctx.globalAlpha = j > i ? 0.2 : 1;
+          ctx.fillRect(pad + j * span, height - pad, span - 16 * unit, 14 * unit);
+        });
+      });
+    });
+    scenes.push(end);
+  }
+
   // What is left is nudged toward the 14 to 22 second window.
   const length = total(), pace = length > 22 ? 22 / length : Math.min(1.2, Math.max(1, 14 / length));
   let start = 0;
   for (const s of scenes) { s.seconds *= pace; s.start = start; start += s.seconds; }
   const cut = 0.42; // each scene pushes the previous one up
 
-  function show(ctx, s, t, top) {
+  function show(ctx, s, t, top, left = 0) {
     ctx.save();
-    ctx.translate(0, top);
+    ctx.translate(left, top);
     ctx.beginPath(); ctx.rect(0, 0, width, height); ctx.clip();
     ctx.fillStyle = s.bg; ctx.fillRect(0, 0, width, height);
     // A slow drift keeps a settled scene alive.
@@ -353,8 +401,17 @@ export function film(repo, width, height) {
       const push = i ? slide(t / cut) : 1;
       ctx.save();
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.textAlign = "left";
-      if (push < 1) show(ctx, scenes[i - 1], scenes[i - 1].seconds + t, -height * push);
-      show(ctx, now, t, height * (1 - push));
+      if (now.key === "change" && push < 1) {
+        const edge = Math.round(width * (1 - push));
+        show(ctx, scenes[i - 1], scenes[i - 1].seconds + t, 0, edge - width);
+        show(ctx, now, t, 0, edge);
+        ctx.fillStyle = accent;
+        const stripe = Math.sin(push * Math.PI) * 54 * unit;
+        ctx.fillRect(edge - stripe / 2, 0, stripe, height);
+      } else {
+        if (push < 1) show(ctx, scenes[i - 1], scenes[i - 1].seconds + t, -height * push);
+        show(ctx, now, t, height * (1 - push));
+      }
       ctx.restore();
     },
   };

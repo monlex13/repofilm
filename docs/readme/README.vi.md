@@ -8,6 +8,16 @@ Dán link GitHub là có video ra mắt dạng MP4, tạo ngay trong trình duy�
 
 ![Video tạo bằng repofilm](../film.gif)
 
+## [Thử video bản phát hành](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
+Dán liên kết bản phát hành GitHub. Sửa ba mục khác nhau đầu tiên hoặc tự điền nếu thẻ không có ghi chú.
+
+`github.com/owner/repo/releases/tag/v1.0.0`
+
+Tải GIF không tiếng dài tối đa 8 giây cho README hoặc bản MP4 đầy đủ.
+
+[![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
 ## Cách dùng
 
 1. Mở https://monlex13.github.io/repofilm/.
@@ -86,24 +96,25 @@ Nếu bạn muốn video có cốt truyện, thiết kế hoặc cảnh quay ri�
 
 ## Những gì không làm được
 
-- Chỉ làm một kiểu video. Không có trình chỉnh sửa, và không đổi được chữ, màu, thứ tự hay nhạc trên trang.
+- Sửa tối đa ba thay đổi. Nội dung sửa chỉ có trong trình duyệt và không nằm trong liên kết.
 - Không có lồng tiếng và không quay lại cảnh sản phẩm của bạn đang chạy.
 - Chỉ đọc được repo public.
-- GitHub cho phép 60 request mỗi giờ khi không đăng nhập. Mỗi video tốn 5, tức khoảng 12 video mỗi giờ.
+- [GitHub API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) · `owner/repo` × 5 · `owner/repo/releases/tag/v1` × 3 / 4
 - Những chữ do video tự thêm vào, như "contributors" và "Latest release", là tiếng Anh.
 - Trong video dọc, ảnh rộng có thể bị cắt mất phần bên phải.
-- Cần trình duyệt encode được video bằng WebCodecs. Nơi không có H.264 thì dùng VP9, một số trình phát không mở được.
+- MP4 · Cần trình duyệt encode được video bằng WebCodecs. Nơi không có H.264 thì dùng VP9, một số trình phát không mở được.
 - Âm thanh trong file là AAC, hoặc Opus nếu không có AAC. Nếu trình duyệt không encode được cả hai thì file không có tiếng.
 
-Nhạc do trang tự tạo ra nên không phải lo bản quyền.
+Kiểm tra quyền sử dụng văn bản và hình ảnh trước khi đăng.
 
 ## Quyền riêng tư
 
-Trang lấy thông tin repo từ API của GitHub và tải ảnh từ các host ảnh của GitHub. Chúng tôi không có server nào. Video được tạo trên máy của bạn. Trang không lưu gì cả. Tên repo nằm trên thanh địa chỉ nên có thể còn trong lịch sử trình duyệt.
+Trang lấy thông tin repo từ API của GitHub và tải ảnh từ các host ảnh của GitHub. Chúng tôi không có server nào. Video được tạo trên máy của bạn. Trang không lưu gì cả. Tên repo nằm trên thanh địa chỉ nên có thể còn trong lịch sử trình duyệt. Sửa tối đa ba thay đổi. Nội dung sửa chỉ có trong trình duyệt và không nằm trong liên kết.
 
 ## Cách hoạt động
 
 - `repo.js` đọc repo qua API public của GitHub và chọn ra những gì video cần.
+- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
 - `film.js` vẽ video lên canvas. Mỗi frame chỉ phụ thuộc vào thời gian, nên bản xem trước và bản xuất có hình giống nhau.
 - `sound.js` tạo nhạc nền.
 - `export.js` encode 60 frame mỗi giây bằng WebCodecs và ghi file MP4 bằng mp4-muxer.

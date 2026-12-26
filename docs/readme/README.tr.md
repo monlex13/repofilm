@@ -8,6 +8,16 @@ Bir GitHub linki yapıştırın, tarayıcınızda hazırlanan MP4 formatında bi
 
 ![repofilm ile yapılmış bir film](../film.gif)
 
+## [Bir sürüm deneyin](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
+GitHub sürüm bağlantısını yapıştırın. İlk üç farklı maddeyi düzenleyin veya not yoksa kendiniz yazın.
+
+`github.com/owner/repo/releases/tag/v1.0.0`
+
+README için en fazla 8 saniyelik sessiz bir GIF veya tam MP4 indirin.
+
+[![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
+
 ## Nasıl kullanılır
 
 1. https://monlex13.github.io/repofilm/ adresini açın.
@@ -86,24 +96,25 @@ Kendi hikayeniz, tasarımınız veya görüntülerinizle bir film istiyorsanız 
 
 ## Yapamadıkları
 
-- Tek tip film yapar. Editör yoktur; sayfada metni, renkleri, sırayı veya müziği değiştiremezsiniz.
+- Üç değişikliği düzenleyebilirsiniz. Düzenlemeler tarayıcıda kalır ve bağlantıya eklenmez.
 - Seslendirme yoktur ve ürününüzün kullanımını kaydetmez.
 - Yalnızca public repo'ları okur.
-- GitHub, giriş yapmadan saatte 60 istek atılmasına izin verir. Bir film 5 istek harcar, yani saatte yaklaşık 12 film eder.
+- [GitHub API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) · `owner/repo` × 5 · `owner/repo/releases/tag/v1` × 3 / 4
 - Filmin eklediği "contributors" ve "Latest release" gibi kelimeler İngilizcedir.
 - Dikey filmde geniş bir görselin sağ tarafı kırpılabilir.
-- WebCodecs ile video encode edebilen bir tarayıcı gerekir. H.264 yoksa VP9 kullanır; bazı oynatıcılar bunu açamaz.
+- MP4 · WebCodecs ile video encode edebilen bir tarayıcı gerekir. H.264 yoksa VP9 kullanır; bazı oynatıcılar bunu açamaz.
 - Dosyadaki ses AAC'dir, AAC yoksa Opus kullanılır. Tarayıcı ikisini de encode edemiyorsa dosyada ses olmaz.
 
-Müziği sayfa kendisi üretir, bu yüzden telif izni almanız gerekmez.
+Yayımlamadan önce metin ve görsel haklarını kontrol edin.
 
 ## Gizlilik
 
-Sayfa, repo bilgilerini GitHub API'sinden ister ve görselleri GitHub'ın görsel sunucularından yükler. Bize ait bir sunucu yoktur. Video sizin bilgisayarınızda hazırlanır. Sayfa hiçbir şey saklamaz. Repo adı adres çubuğuna yazılır, bu yüzden tarayıcı geçmişinizde kalabilir.
+Sayfa, repo bilgilerini GitHub API'sinden ister ve görselleri GitHub'ın görsel sunucularından yükler. Bize ait bir sunucu yoktur. Video sizin bilgisayarınızda hazırlanır. Sayfa hiçbir şey saklamaz. Repo adı adres çubuğuna yazılır, bu yüzden tarayıcı geçmişinizde kalabilir. Üç değişikliği düzenleyebilirsiniz. Düzenlemeler tarayıcıda kalır ve bağlantıya eklenmez.
 
 ## Nasıl çalışır
 
 - `repo.js`, repo'yu GitHub'ın public API'sinden okur ve filmin ihtiyaç duyduklarını seçer.
+- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
 - `film.js`, filmi bir canvas üzerine çizer. Bir kare yalnızca zamana bağlıdır, bu yüzden önizleme ve export aynı görüntüyü verir.
 - `sound.js`, soundtrack'i üretir.
 - `export.js`, WebCodecs ile saniyede 60 kare encode eder ve MP4'ü mp4-muxer ile yazar.
