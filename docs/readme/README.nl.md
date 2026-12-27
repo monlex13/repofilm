@@ -18,6 +18,8 @@ Download een stille GIF van maximaal 8 seconden voor de README of de hele MP4.
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[Voeg met één GitHub Actions-workflow aan elke nieuwe release een GIF toe](../../action/README.md)**
+
 ## Zo gebruik je het
 
 1. Open https://monlex13.github.io/repofilm/.

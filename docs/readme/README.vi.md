@@ -18,6 +18,8 @@ Tải GIF không tiếng dài tối đa 8 giây cho README hoặc bản MP4 đ�
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[Thêm GIF vào mỗi bản phát hành mới bằng một quy trình GitHub Actions](../../action/README.md)**
+
 ## Cách dùng
 
 1. Mở https://monlex13.github.io/repofilm/.

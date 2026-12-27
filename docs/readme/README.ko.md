@@ -18,6 +18,8 @@ README용으로 최대 8초 길이의 무음 GIF 또는 전체 MP4를 받으세�
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[GitHub Actions 워크플로 하나로 새 릴리스마다 GIF 첨부하기](../../action/README.md)**
+
 ## 사용법
 
 1. https://monlex13.github.io/repofilm/ 을 엽니다.

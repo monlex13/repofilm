@@ -18,6 +18,8 @@ Export a silent GIF up to 8 seconds long for your README, or download the full M
 
 [![use-by v0.3.0](docs/version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[Add a GIF to every new release with one GitHub Actions workflow](action/README.md)**
+
 ## How to use it
 
 1. Open https://monlex13.github.io/repofilm/.

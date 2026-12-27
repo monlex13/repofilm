@@ -18,6 +18,8 @@ README के लिए 8 सेकंड तक का मूक GIF या प
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[एक GitHub Actions वर्कफ़्लो से हर नई रिलीज़ में GIF जोड़ें](../../action/README.md)**
+
 ## इस्तेमाल कैसे करें
 
 1. https://monlex13.github.io/repofilm/ खोलें।

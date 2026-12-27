@@ -1,0 +1,9 @@
+name: Repofilm release GIF
+description: Turn release notes into a short animated GIF and attach it to the published release.
+inputs:
+  token:
+    description: GitHub token with contents write permission
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: action/index.js

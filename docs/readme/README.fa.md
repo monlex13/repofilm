@@ -18,6 +18,8 @@
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[با یک گردش کار GitHub Actions به هر انتشار جدید یک GIF اضافه کنید](../../action/README.md)**
+
 ## روش استفاده
 
 1. https://monlex13.github.io/repofilm/ را باز کنید.

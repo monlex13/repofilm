@@ -2,6 +2,8 @@
 
 A GitHub link goes in, a launch video (MP4) comes out. All of it runs in the browser.
 
+The optional GitHub Action in `action/` uses the same renderer in Chrome on a hosted Linux runner. Keep its entry point separate from the website.
+
 ## Files
 - `index.html`: page, preview, buttons
 - `repo.js`: `parse`, `load`, and README readers (`features`, `install`, `codeSample`)

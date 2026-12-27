@@ -18,6 +18,8 @@ README için en fazla 8 saniyelik sessiz bir GIF veya tam MP4 indirin.
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[Tek bir GitHub Actions iş akışıyla her yeni sürüme GIF ekleyin](../../action/README.md)**
+
 ## Nasıl kullanılır
 
 1. https://monlex13.github.io/repofilm/ adresini açın.

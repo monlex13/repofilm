@@ -2,6 +2,8 @@
 
 Paste a GitHub link, get a launch video as an MP4 or a short GIF. Everything runs in the visitor's browser: no server, no account, no key, no build step. Plain ES modules, no dependencies except vendor/mp4-muxer.mjs 5.2.2.
 
+The optional GitHub Action reads a published release from the current repository. It renders in Chrome on the runner without checking out the repository, then attaches `repofilm.gif` to that release. It never replaces an existing asset. The website does not load the action or use a token.
+
 `load(name, tag = "")` in repo.js returns this object. Every field is always present.
 
 | field | type | empty value |

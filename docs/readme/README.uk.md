@@ -18,6 +18,8 @@
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[Додавайте GIF до кожного нового випуску за допомогою одного файлу GitHub Actions](../../action/README.md)**
+
 ## Як користуватися
 
 1. Відкрийте https://monlex13.github.io/repofilm/.

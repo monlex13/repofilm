@@ -18,6 +18,8 @@ Lade ein stummes GIF bis 8 Sekunden für die README oder das ganze MP4 herunter.
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[Mit einem GitHub Actions-Workflow jedem neuen Release ein GIF hinzufügen](../../action/README.md)**
+
 ## Benutzung
 
 1. Öffne https://monlex13.github.io/repofilm/.

@@ -18,6 +18,8 @@ Unduh GIF tanpa suara hingga 8 detik untuk README atau MP4 lengkap.
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[Tambahkan GIF ke setiap rilis baru dengan satu alur kerja GitHub Actions](../../action/README.md)**
+
 ## Cara pakai
 
 1. Buka https://monlex13.github.io/repofilm/.

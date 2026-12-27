@@ -18,6 +18,8 @@
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[用一个 GitHub Actions 工作流为每次新发布自动添加 GIF](../../action/README.md)**
+
 ## 用法
 
 1. 打开 https://monlex13.github.io/repofilm/。

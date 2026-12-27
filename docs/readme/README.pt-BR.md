@@ -18,6 +18,8 @@ Baixe um GIF sem som de até 8 segundos para o README ou o MP4 completo.
 
 [![use-by v0.3.0](../version.gif)](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
+**[Adicione um GIF a cada nova versão com um único fluxo do GitHub Actions](../../action/README.md)**
+
 ## Como usar
 
 1. Abra https://monlex13.github.io/repofilm/.
