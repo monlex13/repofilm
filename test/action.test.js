@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { movieData, publish } from "../action/release.js";
+import { languages } from "../action/fonts.js";
 import { render } from "../action/render.js";
 
 const full = "sample/repo";
@@ -59,8 +60,14 @@ test("a failed upload is reported without retrying or replacing an asset", async
   assert.equal(mock.mock.callCount(), 2);
 });
 
+test("look for fonts only for scripts in the film", () => {
+  assert.deepEqual(languages({ name: "v1", changes: ["Łódź", "Größere Bilder"] }), []);
+  assert.deepEqual(languages({ name: "中文", changes: ["片仮名とかな", "한국어", "ภาษาไทย"] }),
+    ["zh", "ja", "ko", "th"]);
+});
+
 test("render a real GIF in Chrome", { skip: process.env.RUNNER_OS !== "Linux" }, async () => {
-  const bytes = await render(movieData(full, { ...release, body: "- Keep quotes \", </script> and 中文 as text" }));
+  const bytes = await render(movieData(full, { ...release, body: "- Keep quotes \", </script> and 中文 日本語の字幕 ภาษาไทย as text" }));
   assert.equal(bytes.readUInt16LE(6), 640);
   assert.equal(bytes.readUInt16LE(8), 360);
 });

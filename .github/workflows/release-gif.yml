@@ -9,4 +9,4 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: monlex13/repofilm@v1.0.0
+      - uses: monlex13/repofilm@v1.0.1

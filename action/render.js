@@ -1,3 +1,4 @@
+import { prepareFonts } from "./fonts.js";
 import { spawn } from "node:child_process";
 import { readFile, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -53,11 +54,13 @@ export async function render(repo, chrome = "google-chrome", args = []) {
     dataURL("fonts/film.woff2", "font/woff2"), dataURL("fonts/mono.woff2", "font/woff2"),
   ]);
   const home = await mkdtemp(join(tmpdir(), "repofilm-"));
+  const env = { HOME: home, PATH: process.env.PATH, LANG: "C.UTF-8" };
+  await prepareFonts(repo.release, env);
   const browser = spawn(chrome, [
     ...args, "--headless", "--no-first-run", "--disable-background-networking",
     "--user-data-dir=" + home, "--remote-debugging-pipe", "about:blank",
   ], {
-    env: { HOME: home, PATH: process.env.PATH, LANG: "C.UTF-8" },
+    env,
     stdio: ["ignore", "ignore", "inherit", "pipe", "pipe"], timeout: 90000,
   });
   const call = commands(browser);
