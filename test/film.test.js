@@ -119,3 +119,27 @@ for (const note of thaiNotes) {
     }
   });
 }
+
+// A lone last word takes the last word of the line before it when that evens the lines. 640x360, stub widths:
+// greedy gives "Export four-second", "GIF directly inside", "browser."
+const balanced = ["Export four-second GIF directly inside browser.", "Export four-second GIF directly inside browser"];
+for (const note of balanced) {
+  test(`Release note keeps no lone last word, 640x360: ${note}`, () => {
+    const movie = film({ ...full, release: { name: "v1.0.1", changes: [note] } }, 640, 360);
+    const ctx = context();
+    movie.draw(ctx, (movie.cuts[1] + movie.cuts[2]) / 2);
+    const caption = ctx.calls.filter((call) => call[0] === "fillText").slice(2).map((call) => call[1]);
+    assert.equal(caption.join(" "), note, "text and order are kept");
+    assert.deepEqual(caption, ["Export four-second", "GIF directly", `inside ${note.split(" ").at(-1)}`]);
+  });
+}
+
+// A note that already fits in one line stays as it is: nothing to move, no wrap. 640x360.
+test("Release note that fits one line is not wrapped, 640x360", () => {
+  const note = "Faster export";
+  const movie = film({ ...full, release: { name: "v1.0.1", changes: [note] } }, 640, 360);
+  const ctx = context();
+  movie.draw(ctx, (movie.cuts[1] + movie.cuts[2]) / 2);
+  const caption = ctx.calls.filter((call) => call[0] === "fillText").slice(2).map((call) => call[1]);
+  assert.deepEqual(caption, [note]);
+});

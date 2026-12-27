@@ -6,6 +6,7 @@ const CJK = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=H
 // A CJK character keeps its closing punctuation, so no line starts with it.
 const TOKEN = new RegExp(`(?:[${CJK}][、。，．！？：；）」』】]*|[^\\s${CJK}]+)\\s*`, "gu");
 const THAI = /\p{Script=Thai}/u;
+const CJK_CHAR = new RegExp(`[${CJK}]`, "u");
 const PARTS = /[^\-_./]*[\-_./]+|[^\-_./]+/g;
 const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
 const SHAPED = /[\u0590-\u0fff\ufb1d-\ufdff\ufe70-\ufefc]/; // letters that can't be drawn one by one
@@ -73,12 +74,28 @@ export function film(repo, width, height) {
     return lines;
   }
 
+  // A lone last word takes the previous line's last word when that evens the line widths. Plain spaced text only.
+  function level(ctx, lines, room) {
+    if (lines.length < 2) return lines;
+    const all = lines.join("");
+    if (CJK_CHAR.test(all) || SHAPED.test(all)) return lines;
+    const last = lines.at(-1), before = lines.at(-2), cut = before.lastIndexOf(" ");
+    if (last.includes(" ") || cut < 1) return lines;
+    const moved = [before.slice(0, cut), before.slice(cut + 1) + " " + last], width = (s) => ctx.measureText(s).width;
+    if (width(moved[1]) > room) return lines;
+    const spread = (list) => Math.max(...list.map(width)) - Math.min(...list.map(width));
+    const next = [...lines.slice(0, -2), ...moved];
+    return spread(next) < spread(lines) ? next : lines;
+  }
+
   // Largest size at which the words fit the box. Words are broken only at the least size.
-  function fit(ctx, text, room, tallest, most, { least = 30 * unit, weight = 700, family = "Film", soft = false } = {}) {
+  function fit(ctx, text, room, tallest, most, { least = 30 * unit, weight = 700, family = "Film", soft = false, even = false } = {}) {
     for (let size = most; ; size *= 0.94) {
       ctx.font = font(size, weight, family);
       const lines = wrap(ctx, text, room, soft, size <= least);
-      if (size < 2 || (lines.length * size * 1.08 <= tallest && lines.every((l) => ctx.measureText(l).width <= room))) return { size, lines };
+      if (size < 2 || (lines.length * size * 1.08 <= tallest && lines.every((l) => ctx.measureText(l).width <= room))) {
+        return { size, lines: even && size > least && lines.join(" ") === text ? level(ctx, lines, room) : lines };
+      }
     }
   }
 
@@ -368,7 +385,7 @@ export function film(repo, width, height) {
         ctx.font = font(58 * unit);
         write(ctx, String(i + 1), width - pad - size / 2 - ctx.measureText(String(i + 1)).width / 2, pad + 51 * unit);
         ctx.fillStyle = fg;
-        const title = fit(ctx, text, box, height * 0.54, 160 * unit);
+        const title = fit(ctx, text, box, height * 0.54, 160 * unit, { even: true });
         const y = height * 0.52 + title.size * (0.32 + (title.lines.length - 1) * 0.54);
         stack(ctx, title, pad + dx, y + (1 - ease((t - 0.15) / 0.55)) * height * 0.19);
         const span = (box + 16 * unit) / notes.length;
