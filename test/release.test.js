@@ -29,6 +29,13 @@ test("release notes favor distinct bullets and omit code, credits and links", ()
   assert.deepEqual(highlights(null), []);
 });
 
+test("short release notes in Chinese, Japanese and Korean keep their place", () => {
+  const body = "Intro text\n- **导出**\n- [保存](https://example.com)\n- 공유\n- Another change";
+  assert.deepEqual(highlights(body), ["导出", "保存", "공유"]);
+  assert.deepEqual(highlights("离线版\nかな\n導入。"), ["离线版", "かな", "導入。"]);
+  assert.deepEqual(highlights("- 文\n- OK\n- ...\n- 文。"), []);
+});
+
 function fake(t, responses) {
   const calls = [];
   t.mock.method(globalThis, "fetch", async (url) => {

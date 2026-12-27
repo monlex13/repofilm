@@ -31,7 +31,8 @@ export function highlights(body) {
     const bullet = /^(?:[-*+]|\d+[.)])\s+/;
     const item = plain(line.slice(0, 500).replace(bullet, ""))
       .replace(/\s+by @[\w-]+(?:\s+in\s+.*)?$/i, "").replace(/\s*https?:\/\/\S+/g, "").trim();
-    if (item.length < 4) continue;
+    // Two CJK characters can be a complete change, such as 导出 (export).
+    if (item.length < 4 && !/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]{2}/u.test(item)) continue;
     const chars = Array.from(item);
     const short = chars.length > 96 ? chars.slice(0, 95).join("").trimEnd() + "…" : item;
     (bullet.test(line) ? bullets : paragraphs).push(short);
