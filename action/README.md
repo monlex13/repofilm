@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: monlex13/repofilm@v1.0.2
+      - uses: monlex13/repofilm@v1.0.3
 ```
 
 Publish a release in the GitHub web interface. Under **Assets**, look for `repofilm.gif` once the job finishes. It loops silently at 640 × 360 for up to eight seconds. To show a specific GIF in your README, copy its download link from **Assets** and use `![Release highlights](YOUR_LINK)`.

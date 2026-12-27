@@ -5,6 +5,7 @@ const KEYWORDS = new Set("as async await break case catch class const continue d
 const CJK = "\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}ー々";
 // A CJK character keeps its closing punctuation, so no line starts with it.
 const TOKEN = new RegExp(`(?:[${CJK}][、。，．！？：；）」』】]*|[^\\s${CJK}]+)\\s*`, "gu");
+const THAI = /\p{Script=Thai}/u;
 const PARTS = /[^\-_./]*[\-_./]+|[^\-_./]+/g;
 const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
 const SHAPED = /[\u0590-\u0fff\ufb1d-\ufdff\ufe70-\ufefc]/; // letters that can't be drawn one by one
@@ -37,6 +38,9 @@ function onDark(hex) {
 const color = (language) => readable(COLORS[language] || "#8a8f98");
 const clean = (text) => String(text || "").replace(/\s+/g, " ").trim();
 const graphemes = (text) => Array.from(new Intl.Segmenter().segment(text), (s) => s.segment);
+// Thai has no spaces between words, so a phrase may break between dictionary words.
+const thaiSegmenter = new Intl.Segmenter("th", { granularity: "word" });
+const thaiWords = (text) => Array.from(thaiSegmenter.segment(text), (s) => s.segment);
 const write = (ctx, text, x, y) => { ctx.direction = RTL.test(text) ? "rtl" : "ltr"; ctx.fillText(text, x, y); };
 
 export function film(repo, width, height) {
@@ -62,7 +66,7 @@ export function film(repo, width, height) {
     let spaced = false;
     for (const token of text.match(TOKEN) || []) {
       const word = token.trimEnd();
-      (soft ? word.match(PARTS) || [word] : [word]).forEach((part, i) => add(part, !i && spaced ? " " : ""));
+      (THAI.test(word) ? thaiWords(word) : soft ? word.match(PARTS) || [word] : [word]).forEach((part, i) => add(part, !i && spaced ? " " : ""));
       spaced = word !== token;
     }
     push();

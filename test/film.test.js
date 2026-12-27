@@ -56,6 +56,8 @@ const repos = {
   "a one-word 100-character name": { ...full, name: "a".repeat(100), full: `monlex13/${"a".repeat(100)}` },
   "a Chinese description": { ...full, about: "粘贴一个链接，就能得到一段发布视频。全部在浏览器里完成，不需要账号，也不需要密钥。" },
   "an Arabic description": { ...full, about: "فيديو إطلاق لأي مستودع على GitHub يتم إنشاؤه داخل المتصفح بدون حساب" },
+  "a Thai description": { ...full, about: "วิดีโอเปิดตัวสำหรับทุกที่เก็บ GitHub สร้างในเบราว์เซอร์โดยไม่ต้องมีบัญชี" },
+  "a mixed Thai description": { ...full, about: "repofilm สร้างวิดีโอเปิดตัวจาก GitHub ได้ทันที 更快 v1.0.1 ไม่ต้องมีบัญชี" },
   // Little text, so that the languages, people, release and age scenes stay in.
   "a quiet repo": { ...full, about: "", shot: null, features: [], topics: [], code: null, stars: 0, install: "" },
 };
@@ -94,4 +96,26 @@ for (const [label, repo] of Object.entries(repos)) {
       }
     });
   }
+}
+
+// A Thai release note wraps between words. The caption is the fillText calls of the second scene
+// after two service lines (the badge and the number). The stub is 0.55 of the size per character.
+const thaiNotes = ["แสดงคำบรรยายภาษาไทยได้แล้ว", "รองรับ更快repofilmและไทยได้แล้ว"];
+const thaiWordsOf = new Intl.Segmenter("th", { granularity: "word" });
+for (const note of thaiNotes) {
+  test(`Thai release note wraps by words, 360x640: ${note}`, () => {
+    const movie = film({ ...full, release: { name: "v1.0.1", changes: [note] } }, 360, 640);
+    const ctx = context();
+    movie.draw(ctx, (movie.cuts[1] + movie.cuts[2]) / 2);
+    const caption = ctx.calls.filter((call) => call[0] === "fillText").slice(2).map((call) => call[1]);
+    assert.ok(caption.length > 1, `one line only: ${caption}`);
+    assert.equal(caption.join(""), note, "lines restore the source exactly");
+    const bounds = new Set();
+    for (const { index } of thaiWordsOf.segment(note)) bounds.add(index);
+    let at = 0;
+    for (const line of caption.slice(0, -1)) {
+      at += line.length;
+      assert.ok(bounds.has(at), `line breaks inside a word at ${at}: ${caption}`);
+    }
+  });
 }
