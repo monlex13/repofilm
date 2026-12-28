@@ -3,6 +3,16 @@ import assert from "node:assert/strict";
 import { target, highlights, load } from "../repo.js";
 import { WORDS } from "../words.js";
 import { compress } from "../gif.js";
+import { example } from "../preview.js";
+import { film } from "../film.js";
+
+test("the offline preview plays a release that the form can open", () => {
+  const { full, release } = example;
+  assert.deepEqual(target(`github.com/${full}/releases/tag/${release.name}`), { name: full, tag: release.name });
+  const movie = film(example, 960, 540);
+  assert.equal(movie.cuts.length, 2 + release.changes.length);
+  assert.ok(movie.seconds >= 14 && movie.seconds <= 22);
+});
 
 test("release links keep the selected tag, including encoded slashes", () => {
   const name = "owner/project";
@@ -95,6 +105,6 @@ test("GIF LZW survives all code sizes and dictionary resets", () => {
 test("every locale has release and GIF controls", () => {
   for (const words of Object.values(WORDS)) {
     assert.match(words.gif, /GIF/);
-    for (const key of ["sample", "edit", "original", "noTag"]) assert.ok(words[key]);
+    for (const key of ["sample", "edit", "original", "noTag", "play", "pause", "preview"]) assert.ok(words[key]);
   }
 });

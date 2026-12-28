@@ -25,6 +25,9 @@ export const NAMES = {
 
 export const WORDS = {
   "en": {
+    "play": "Play",
+    "pause": "Pause",
+    "preview": "Preview",
     "title": "A launch video for any GitHub repo",
     "make": "Make it",
     "save": "Download MP4",
@@ -48,6 +51,9 @@ export const WORDS = {
     "noTag": "This tag was not found."
   },
   "zh-CN": {
+    "play": "播放",
+    "pause": "暂停",
+    "preview": "预览",
     "title": "给任意 GitHub 仓库做发布视频",
     "make": "生成",
     "save": "下载 MP4",
@@ -71,6 +77,9 @@ export const WORDS = {
     "noTag": "找不到此版本。"
   },
   "zh-TW": {
+    "play": "播放",
+    "pause": "暫停",
+    "preview": "預覽",
     "title": "幫任何 GitHub repo 做發布影片",
     "make": "製作",
     "save": "下載 MP4",
@@ -94,6 +103,9 @@ export const WORDS = {
     "noTag": "找不到此版本。"
   },
   "ja": {
+    "play": "再生",
+    "pause": "一時停止",
+    "preview": "プレビュー",
     "title": "どの GitHub リポジトリでも紹介動画を作成",
     "make": "作成",
     "save": "MP4 をダウンロード",
@@ -117,6 +129,9 @@ export const WORDS = {
     "noTag": "指定のタグが見つかりません。"
   },
   "ko": {
+    "play": "재생",
+    "pause": "일시 정지",
+    "preview": "미리보기",
     "title": "어떤 GitHub 저장소든 출시 영상으로",
     "make": "만들기",
     "save": "MP4 다운로드",
@@ -140,6 +155,9 @@ export const WORDS = {
     "noTag": "태그를 찾을 수 없습니다."
   },
   "es": {
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "preview": "Vista previa",
     "title": "Un video de lanzamiento para cualquier repo de GitHub",
     "make": "Crear",
     "save": "Descargar MP4",
@@ -163,6 +181,9 @@ export const WORDS = {
     "noTag": "No se encontró esa versión."
   },
   "pt-BR": {
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "preview": "Prévia",
     "title": "Um vídeo de lançamento para qualquer repo do GitHub",
     "make": "Criar",
     "save": "Baixar MP4",
@@ -186,6 +207,9 @@ export const WORDS = {
     "noTag": "Versão não encontrada."
   },
   "fr": {
+    "play": "Lire",
+    "pause": "Pause",
+    "preview": "Aperçu",
     "title": "Une vidéo de lancement pour n'importe quel repo GitHub",
     "make": "Créer",
     "save": "Télécharger le MP4",
@@ -209,6 +233,9 @@ export const WORDS = {
     "noTag": "Version introuvable."
   },
   "it": {
+    "play": "Riproduci",
+    "pause": "Pausa",
+    "preview": "Anteprima",
     "title": "Un video di lancio per qualsiasi repo GitHub",
     "make": "Crea",
     "save": "Scarica MP4",
@@ -232,6 +259,9 @@ export const WORDS = {
     "noTag": "Versione non trovata."
   },
   "de": {
+    "play": "Abspielen",
+    "pause": "Pause",
+    "preview": "Vorschau",
     "title": "Ein Launch-Video für jedes GitHub-Repo",
     "make": "Erstellen",
     "save": "MP4 laden",
@@ -255,6 +285,9 @@ export const WORDS = {
     "noTag": "Dieses Tag wurde nicht gefunden."
   },
   "nl": {
+    "play": "Afspelen",
+    "pause": "Pauzeren",
+    "preview": "Voorbeeld",
     "title": "Een launchvideo voor elke GitHub-repo",
     "make": "Maak hem",
     "save": "MP4 downloaden",
@@ -278,6 +311,9 @@ export const WORDS = {
     "noTag": "Versie niet gevonden."
   },
   "pl": {
+    "play": "Odtwórz",
+    "pause": "Pauza",
+    "preview": "Podgląd",
     "title": "Film na premierę dla każdego repo z GitHuba",
     "make": "Zrób",
     "save": "Pobierz MP4",
@@ -301,6 +337,9 @@ export const WORDS = {
     "noTag": "Nie znaleziono tej wersji."
   },
   "tr": {
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "preview": "Önizleme",
     "title": "Her GitHub repo'su için bir lansman videosu",
     "make": "Oluştur",
     "save": "MP4 indir",
@@ -324,6 +363,9 @@ export const WORDS = {
     "noTag": "Bu sürüm bulunamadı."
   },
   "ru": {
+    "play": "Воспроизвести",
+    "pause": "Пауза",
+    "preview": "Предпросмотр",
     "title": "Ролик о любом проекте на GitHub",
     "make": "Сделать",
     "save": "Скачать MP4",
@@ -347,6 +389,9 @@ export const WORDS = {
     "noTag": "Такой версии нет."
   },
   "uk": {
+    "play": "Відтворити",
+    "pause": "Пауза",
+    "preview": "Попередній перегляд",
     "title": "Ролик про запуск для будь-якого репозиторію на GitHub",
     "make": "Зробити",
     "save": "Завантажити MP4",
@@ -370,6 +415,9 @@ export const WORDS = {
     "noTag": "Такої версії немає."
   },
   "id": {
+    "play": "Putar",
+    "pause": "Jeda",
+    "preview": "Pratinjau",
     "title": "Video peluncuran untuk repo GitHub apa pun",
     "make": "Buat",
     "save": "Unduh MP4",
@@ -393,6 +441,9 @@ export const WORDS = {
     "noTag": "Tag tidak ditemukan."
   },
   "vi": {
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "preview": "Xem trước",
     "title": "Video ra mắt cho bất kỳ repo GitHub nào",
     "make": "Tạo",
     "save": "Tải MP4",
@@ -416,6 +467,9 @@ export const WORDS = {
     "noTag": "Không tìm thấy phiên bản."
   },
   "hi": {
+    "play": "चलाएं",
+    "pause": "रोकें",
+    "preview": "पूर्वावलोकन",
     "title": "किसी भी GitHub repo के लिए लॉन्च वीडियो",
     "make": "बनाएँ",
     "save": "MP4 डाउनलोड करें",
@@ -439,6 +493,9 @@ export const WORDS = {
     "noTag": "यह टैग नहीं मिला।"
   },
   "ar": {
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "preview": "معاينة",
     "title": "فيديو إطلاق لأي مستودع على GitHub",
     "make": "اصنعه",
     "save": "تنزيل MP4",
@@ -462,6 +519,9 @@ export const WORDS = {
     "noTag": "لم يتم العثور على هذا الإصدار."
   },
   "fa": {
+    "play": "پخش",
+    "pause": "مکث",
+    "preview": "پیش‌نمایش",
     "title": "ویدیوی معرفی برای هر ریپوی GitHub",
     "make": "بساز",
     "save": "دانلود MP4",
@@ -485,6 +545,9 @@ export const WORDS = {
     "noTag": "این نسخه پیدا نشد."
   },
   "th": {
+    "play": "เล่น",
+    "pause": "หยุดชั่วคราว",
+    "preview": "ดูตัวอย่าง",
     "title": "วิดีโอเปิดตัวสำหรับ repo ใดก็ได้บน GitHub",
     "make": "สร้าง",
     "save": "ดาวน์โหลด MP4",
