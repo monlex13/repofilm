@@ -45,7 +45,7 @@ const thaiWords = (text) => Array.from(thaiSegmenter.segment(text), (s) => s.seg
 const write = (ctx, text, x, y) => { ctx.direction = RTL.test(text) ? "rtl" : "ltr"; ctx.fillText(text, x, y); };
 
 export function film(repo, width, height) {
-  const tall = height > width, unit = Math.min(width, height) / 1080, pad = 96 * unit, box = width - pad * 2;
+  const tall = height > width, square = width === height, unit = Math.min(width, height) / 1080, pad = 96 * unit, box = width - pad * 2;
   const accent = repo.languages[0] && COLORS[repo.languages[0].title] ? color(repo.languages[0].title) : repo.languages[0] ? color("") : "#ff5a1f";
   const onAccent = textOn(accent), tint = onDark(accent);
   const font = (size, weight = 700, family = "Film") => `${weight} ${size}px ${family}, ${family === "FilmMono" ? "monospace" : "system-ui, sans-serif"}`;
@@ -113,7 +113,7 @@ export function film(repo, width, height) {
   const name = clean(repo.name);
 
   scene("name", 2.4, accent, (ctx, t, dx) => {
-    const fitted = fit(ctx, name, box, height * 0.55, 430 * unit, { soft: tall }), { size, lines } = fitted;
+    const fitted = fit(ctx, name, box, height * 0.55, 430 * unit, { soft: tall || square }), { size, lines } = fitted;
     ctx.fillStyle = onAccent; ctx.textBaseline = "alphabetic";
     let order = 0;
     lines.forEach((line, row) => {
@@ -241,17 +241,17 @@ export function film(repo, width, height) {
 
   if (repo.languages.length > 1) scene("languages", 2.3, INK, (ctx, t, dx) => {
     let from = 0;
-    const span = tall ? height : width, shares = repo.languages.map((l) => Math.max(0.075, l.share)), sum = shares.reduce((a, b) => a + b, 0);
+    const stacked = tall || square, span = stacked ? height : width, shares = repo.languages.map((l) => Math.max(0.075, l.share)), sum = shares.reduce((a, b) => a + b, 0);
     repo.languages.forEach((l, i) => {
       const part = (shares[i] / sum) * span, open = slide((t - i * 0.09) / 0.75), c = color(l.title);
       ctx.fillStyle = c;
-      if (tall) ctx.fillRect(0, from, width * open, part + 1); else ctx.fillRect(from, height * (1 - open), part + 1, height * open);
-      ctx.save(); ctx.beginPath(); if (tall) ctx.rect(0, from, width * open, part); else ctx.rect(from, 0, part, height); ctx.clip();
+      if (stacked) ctx.fillRect(0, from, width * open, part + 1); else ctx.fillRect(from, height * (1 - open), part + 1, height * open);
+      ctx.save(); ctx.beginPath(); if (stacked) ctx.rect(0, from, width * open, part); else ctx.rect(from, 0, part, height); ctx.clip();
       ctx.globalAlpha = clamp((t - 0.5 - i * 0.09) / 0.3); ctx.fillStyle = textOn(c); ctx.textBaseline = "alphabetic";
       const label = `${clean(l.title)} ${l.share < 0.1 ? (l.share * 100).toFixed(1) : Math.round(l.share * 100)}%`;
-      const { size, lines } = fit(ctx, label, (tall ? width : height) - pad * 2, part * 0.9, Math.min(part * 0.62, 190 * unit));
-      if (!tall) { ctx.translate(from + part / 2, height - pad); ctx.rotate(-Math.PI / 2); }
-      lines.forEach((line, row) => write(ctx, line, (tall ? pad : 0) + dx, (tall ? from + part / 2 : 0) + (row - (lines.length - 1) / 2) * size * 1.08 + size * 0.35));
+      const { size, lines } = fit(ctx, label, (stacked ? width : height) - pad * 2, part * 0.9, Math.min(part * 0.62, 190 * unit));
+      if (!stacked) { ctx.translate(from + part / 2, height - pad); ctx.rotate(-Math.PI / 2); }
+      lines.forEach((line, row) => write(ctx, line, (stacked ? pad : 0) + dx, (stacked ? from + part / 2 : 0) + (row - (lines.length - 1) / 2) * size * 1.08 + size * 0.35));
       ctx.restore(); from += part;
     });
   });
@@ -286,7 +286,7 @@ export function film(repo, width, height) {
   });
 
   if (repo.faces.length >= 5) scene("people", 2.2, PAPER, (ctx, t, dx) => {
-    const n = repo.faces.length, columns = tall ? (n > 12 ? 4 : 3) : n > 16 ? 8 : n > 8 ? 6 : 4, rows = Math.ceil(n / columns);
+    const n = repo.faces.length, columns = square ? (n > 12 ? 6 : 4) : tall ? (n > 12 ? 4 : 3) : n > 16 ? 8 : n > 8 ? 6 : 4, rows = Math.ceil(n / columns);
     const cell = Math.min(box / columns, (height - pad * 2 - 170 * unit) / rows);
     repo.faces.forEach((face, i) => {
       const s = ease((t - i * 0.035) / 0.5) * cell * 0.86, shift = (cell * 0.86 - s) / 2;
@@ -332,7 +332,7 @@ export function film(repo, width, height) {
     const [year, month, day] = String(repo.release.date || "").slice(0, 10).split("-").map(Number);
     const date = year && MONTHS[month - 1] && day ? `${day} ${MONTHS[month - 1]} ${year}` : "";
     beforeClose(make("release", 2.4, PAPER, (ctx, t, dx) => {
-      const title = fit(ctx, release, box, height * 0.5, 360 * unit, { soft: tall });
+      const title = fit(ctx, release, box, height * 0.5, 360 * unit, { soft: tall || square });
       ctx.fillStyle = INK; ctx.textBaseline = "alphabetic";
       stack(ctx, title, pad + dx, height - pad - 230 * unit + (1 - ease(t / 0.7)) * height * 0.5);
       ctx.globalAlpha = clamp((t - 0.35) / 0.4); ctx.font = font(64 * unit, 500);

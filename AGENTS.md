@@ -27,7 +27,7 @@ The optional GitHub Action in `action/` uses the same renderer in Chrome on a ho
 - No server, account, key or build step. Plain ES modules. No new dependencies.
 - `draw` is a pure function of time. No Math.random, no Date.now, no state between calls.
 - Text from GitHub is untrusted: empty, very long, one long word, right to left, Chinese, emoji. Nothing may overflow the frame.
-- Sizes are written for 1920x1080 and 1080x1920 and scale through `unit`.
+- Sizes are written for 1920x1080, 1080x1920 and 1080x1080 and scale through `unit`.
 - A film with enough content lasts 14 to 22 seconds.
 
 ## Style
@@ -37,4 +37,4 @@ The optional GitHub Action in `action/` uses the same renderer in Chrome on a ho
 
 ## Test
 - `node --test` (Node.js 22.12 or later, no install needed).
-- Tests can't see layout. After changing `film.js`, serve this folder with a static server and look at both shapes.
+- Tests can't see layout. After changing `film.js`, serve this folder with a static server and look at all three shapes.

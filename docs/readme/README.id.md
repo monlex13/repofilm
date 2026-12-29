@@ -25,7 +25,7 @@ Unduh GIF tanpa suara hingga 8 detik untuk README atau MP4 lengkap.
 1. Buka https://monlex13.github.io/repofilm/.
 2. Tempel link seperti `github.com/owner/repo`. `owner/repo` juga bisa.
 3. Tekan **Make it** (Buat). Preview diputar berulang. Klik untuk menjeda atau memutar.
-4. Pilih **Wide** (Lanskap, 1920x1080) atau **Vertical** (Vertikal, 1080x1920).
+4. Pilih **Wide** (Lanskap, 1920x1080), **Vertical** (Vertikal, 1080x1920) atau **Square** (Persegi, 1080x1080).
 5. Tekan **Sound** (Suara) untuk mendengar musik di preview.
 6. Tekan **Download MP4** (Unduh MP4).
 
@@ -116,7 +116,7 @@ Halaman ini meminta data repo ke API GitHub dan memuat gambar dari host gambar G
 ## Cara kerjanya
 
 - `repo.js` membaca repo dari API publik GitHub dan memilih apa yang dibutuhkan untuk video.
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js` menggambar video di canvas. Isi frame hanya bergantung pada waktu, jadi preview dan hasil ekspor menampilkan gambar yang sama.
 - `sound.js` membuat soundtrack.
 - `export.js` meng-encode 60 frame per detik dengan WebCodecs dan menulis MP4 dengan mp4-muxer.

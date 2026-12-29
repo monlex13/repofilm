@@ -27,5 +27,5 @@ The optional GitHub Action reads a published release from the current repository
 
 `soundtrack(movie, sampleRate)` in sound.js returns a Promise of an AudioBuffer, stereo, exactly movie.seconds long.
 
-House rules: modern JavaScript, double quotes, two spaces, semicolons, short names that say what they hold, comments only for what the code can't say. Sizes are written for 1920x1080 and 1080x1920 and scale through `unit`. English in the interface is plain and short, no exclamation marks, no em dashes.
+House rules: modern JavaScript, double quotes, two spaces, semicolons, short names that say what they hold, comments only for what the code can't say. Sizes are written for 1920x1080, 1080x1920 and 1080x1080 and scale through `unit`. English in the interface is plain and short, no exclamation marks, no em dashes.
 Text from GitHub is untrusted: it may be empty, very long, one long word, right to left, Chinese, or emoji. Nothing may overflow the frame.

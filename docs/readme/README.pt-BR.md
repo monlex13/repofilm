@@ -25,7 +25,7 @@ Baixe um GIF sem som de até 8 segundos para o README ou o MP4 completo.
 1. Abra https://monlex13.github.io/repofilm/.
 2. Cole um link como `github.com/owner/repo`. `owner/repo` também funciona.
 3. Clique em **Make it** (Criar). A prévia toca em loop. Clique nela para pausar ou continuar.
-4. Escolha **Wide** (Horizontal) (1920x1080) ou **Vertical** (Vertical) (1080x1920).
+4. Escolha **Wide** (Horizontal) (1920x1080), **Vertical** (Vertical) (1080x1920) ou **Square** (Quadrado) (1080x1080).
 5. Clique em **Sound** (Som) para ouvir a música na prévia.
 6. Clique em **Download MP4** (Baixar MP4).
 
@@ -116,7 +116,7 @@ A página consulta o repo na API do GitHub e carrega imagens dos hosts de imagen
 ## Como funciona
 
 - `repo.js` lê o repo pela API pública do GitHub e escolhe o que o vídeo precisa.
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js` desenha o vídeo em um canvas. Cada frame depende só do tempo, então a prévia e a exportação mostram a mesma imagem.
 - `sound.js` gera a trilha sonora.
 - `export.js` codifica 60 frames por segundo com WebCodecs e grava o MP4 com mp4-muxer.

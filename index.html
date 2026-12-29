@@ -111,7 +111,7 @@ main:has(#stage.on) #link { flex: 1 1 16rem; }
 </header>
 <main>
 <section class="intro">
-  <div class="formats" dir="ltr">MP4 + GIF <span> / </span> 16:9 + 9:16</div>
+  <div class="formats" dir="ltr">MP4 + GIF <span> / </span> 16:9 + 9:16 + 1:1</div>
   <h1 data-word="title">A launch video for any GitHub repo</h1>
   <form id="form">
     <input id="link" dir="ltr" placeholder="github.com/owner/repo" aria-label="GitHub" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -140,6 +140,7 @@ main:has(#stage.on) #link { flex: 1 1 16rem; }
     <button id="gif" data-word="gif">Download GIF</button>
     <button class="quiet" id="wide" data-word="wide" aria-pressed="true">Wide</button>
     <button class="quiet" id="tall" data-word="tall" aria-pressed="false">Vertical</button>
+    <button class="quiet" id="square" data-word="square" aria-pressed="false">Square</button>
     <button class="quiet" id="sound" data-word="sound" aria-pressed="false">Sound</button>
     <button class="quiet" id="share" data-word="share">Copy link to this film</button>
   </div>
@@ -233,16 +234,18 @@ $("sample").onclick = () => {
 };
 $("form").onsubmit = (event) => { event.preventDefault(); if (!busy) make($("link").value); };
 $("screen").onclick = () => { const now = performance.now(); if (paused === null) paused = Math.min(((now - began) / 1000) % (movie.seconds + 1), movie.seconds - 0.001); else { began = now - paused * 1000; paused = null; } listen(); };
-for (const [id, shape] of [["wide", [1920, 1080]], ["tall", [1080, 1920]]]) $(id).onclick = () => {
+const shapes = [["wide", [1920, 1080]], ["tall", [1080, 1920]], ["square", [1080, 1080]]];
+for (const [id, shape] of shapes) $(id).onclick = () => {
   if (busy || !movie) return;
-  size = shape; cut(); $("wide").setAttribute("aria-pressed", id === "wide"); $("tall").setAttribute("aria-pressed", id === "tall");
+  size = shape; cut();
+  for (const [other] of shapes) $(other).setAttribute("aria-pressed", other === id);
 };
 $("sound").onclick = async () => { loud = !loud; $("sound").setAttribute("aria-pressed", loud); audio ??= new AudioContext(); await audio.resume(); listen(); };
 $("share").onclick = async () => { try { await navigator.clipboard.writeText(location.href); say(word.copied); } catch { say(word.bar); } };
 async function download(format) {
   if (busy || $("go").disabled || !movie) return;
   const button = format === "gif" ? $("gif") : $("save");
-  const controls = [$("gif"), $("save"), $("go"), $("language"), $("notes"), $("tall"), $("wide")];
+  const controls = [$("gif"), $("save"), $("go"), $("language"), $("notes"), $("tall"), $("wide"), $("square")];
   busy = true;
   listen();
   for (const control of controls) control.disabled = true;

@@ -72,7 +72,7 @@ function check(calls, time) {
 }
 
 for (const [label, repo] of Object.entries(repos)) {
-  for (const [width, height] of [[1920, 1080], [1080, 1920]]) {
+  for (const [width, height] of [[1920, 1080], [1080, 1920], [1080, 1080]]) {
     test(`film of ${label}, ${width}x${height}`, () => {
       const movie = film(repo, width, height);
 

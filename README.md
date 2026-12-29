@@ -25,7 +25,7 @@ Export a silent GIF up to 8 seconds long for your README, or download the full M
 1. Open https://monlex13.github.io/repofilm/.
 2. Paste a link such as `github.com/owner/repo`. `owner/repo` works too.
 3. Press **Make it**. The preview plays in a loop. Click it to pause or play.
-4. Choose **Wide** (1920x1080) or **Vertical** (1080x1920).
+4. Choose **Wide** (1920x1080), **Vertical** (1080x1920) or **Square** (1080x1080).
 5. Press **Sound** to hear the music in the preview.
 6. Press **Download MP4**.
 
@@ -116,7 +116,7 @@ The page asks GitHub's API for the repo and loads pictures from GitHub's image h
 ## How it works
 
 - `repo.js` reads the repo from GitHub's public API and picks what the film needs.
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js` draws the film on a canvas. A frame depends only on the time, so the preview and the export show the same picture.
 - `sound.js` generates the soundtrack.
 - `export.js` encodes 60 frames a second with WebCodecs and writes the MP4 with mp4-muxer.

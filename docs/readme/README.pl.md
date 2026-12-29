@@ -25,7 +25,7 @@ Pobierz GIF bez dźwięku do 8 sekund na stronę README lub pełny MP4.
 1. Otwórz https://monlex13.github.io/repofilm/.
 2. Wklej link, np. `github.com/owner/repo`. `owner/repo` też działa.
 3. Naciśnij **Make it** (Zrób). Podgląd leci w pętli. Kliknij go, żeby zatrzymać lub wznowić.
-4. Wybierz **Wide** (Poziomo) (1920x1080) albo **Vertical** (Pionowo) (1080x1920).
+4. Wybierz **Wide** (Poziomo) (1920x1080), **Vertical** (Pionowo) (1080x1920) albo **Square** (Kwadrat) (1080x1080).
 5. Naciśnij **Sound** (Dźwięk), żeby usłyszeć muzykę w podglądzie.
 6. Naciśnij **Download MP4** (Pobierz MP4).
 
@@ -116,7 +116,7 @@ Strona pobiera dane repo z API GitHuba i ładuje obrazy z hostów obrazów GitHu
 ## Jak to działa
 
 - `repo.js` czyta repo przez publiczne API GitHuba i wybiera to, czego potrzebuje film.
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js` rysuje film na canvasie. Klatka zależy tylko od czasu, więc podgląd i eksport pokazują ten sam obraz.
 - `sound.js` generuje ścieżkę dźwiękową.
 - `export.js` koduje 60 klatek na sekundę przez WebCodecs i zapisuje MP4 przy użyciu mp4-muxer.

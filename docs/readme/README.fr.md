@@ -25,7 +25,7 @@ Téléchargez un GIF muet de 8 secondes maximum pour le README ou le MP4 complet
 1. Ouvrez https://monlex13.github.io/repofilm/.
 2. Collez un lien comme `github.com/owner/repo`. `owner/repo` fonctionne aussi.
 3. Cliquez sur **Make it** (Créer). L'aperçu tourne en boucle. Cliquez dessus pour le mettre en pause ou le relancer.
-4. Choisissez **Wide** (Paysage) (1920x1080) ou **Vertical** (Vertical) (1080x1920).
+4. Choisissez **Wide** (Paysage) (1920x1080), **Vertical** (Vertical) (1080x1920) ou **Square** (Carré) (1080x1080).
 5. Cliquez sur **Sound** (Son) pour entendre la musique dans l'aperçu.
 6. Cliquez sur **Download MP4** (Télécharger le MP4).
 
@@ -116,7 +116,7 @@ La page interroge l'API de GitHub sur le repo et charge des images depuis les h�
 ## Fonctionnement
 
 - `repo.js` lit le repo via l'API publique de GitHub et sélectionne ce dont la vidéo a besoin.
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js` dessine la vidéo sur un canvas. Une frame ne dépend que du temps, l'aperçu et l'export affichent donc la même image.
 - `sound.js` génère la bande-son.
 - `export.js` encode 60 frames par seconde avec WebCodecs et écrit le MP4 avec mp4-muxer.

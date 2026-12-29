@@ -25,7 +25,7 @@ README için en fazla 8 saniyelik sessiz bir GIF veya tam MP4 indirin.
 1. https://monlex13.github.io/repofilm/ adresini açın.
 2. `github.com/owner/repo` gibi bir link yapıştırın. `owner/repo` da olur.
 3. **Make it** (Oluştur) düğmesine basın. Önizleme döngü halinde oynar. Durdurmak veya oynatmak için üzerine tıklayın.
-4. **Wide** (Yatay) (1920x1080) veya **Vertical** (Dikey) (1080x1920) seçin.
+4. **Wide** (Yatay) (1920x1080), **Vertical** (Dikey) (1080x1920) veya **Square** (Kare) (1080x1080) seçin.
 5. Önizlemede müziği duymak için **Sound** (Ses) düğmesine basın.
 6. **Download MP4** (MP4 indir) düğmesine basın.
 
@@ -116,7 +116,7 @@ Sayfa, repo bilgilerini GitHub API'sinden ister ve görselleri GitHub'ın görse
 ## Nasıl çalışır
 
 - `repo.js`, repo'yu GitHub'ın public API'sinden okur ve filmin ihtiyaç duyduklarını seçer.
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js`, filmi bir canvas üzerine çizer. Bir kare yalnızca zamana bağlıdır, bu yüzden önizleme ve export aynı görüntüyü verir.
 - `sound.js`, soundtrack'i üretir.
 - `export.js`, WebCodecs ile saniyede 60 kare encode eder ve MP4'ü mp4-muxer ile yazar.

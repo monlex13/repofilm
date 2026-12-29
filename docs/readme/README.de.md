@@ -25,7 +25,7 @@ Lade ein stummes GIF bis 8 Sekunden für die README oder das ganze MP4 herunter.
 1. Öffne https://monlex13.github.io/repofilm/.
 2. Füg einen Link wie `github.com/owner/repo` ein. `owner/repo` geht auch.
 3. Klick auf **Make it** (Erstellen). Die Vorschau läuft in einer Schleife. Ein Klick darauf pausiert sie oder spielt sie ab.
-4. Wähl **Wide** (Querformat) (1920x1080) oder **Vertical** (Hochformat) (1080x1920).
+4. Wähl **Wide** (Querformat) (1920x1080), **Vertical** (Hochformat) (1080x1920) oder **Square** (Quadrat) (1080x1080).
 5. Klick auf **Sound** (Ton), um die Musik in der Vorschau zu hören.
 6. Klick auf **Download MP4** (MP4 herunterladen).
 
@@ -116,7 +116,7 @@ Die Seite fragt das Repo über die API von GitHub ab und lädt Bilder von den Bi
 ## Wie es funktioniert
 
 - `repo.js` liest das Repo über die öffentliche API von GitHub und wählt aus, was der Film braucht.
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js` zeichnet den Film auf ein Canvas. Ein Frame hängt nur von der Zeit ab, daher zeigen Vorschau und Export dasselbe Bild.
 - `sound.js` generiert den Soundtrack.
 - `export.js` encodiert 60 Frames pro Sekunde mit WebCodecs und schreibt das MP4 mit mp4-muxer.

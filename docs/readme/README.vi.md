@@ -25,7 +25,7 @@ Tải GIF không tiếng dài tối đa 8 giây cho README hoặc bản MP4 đ�
 1. Mở https://monlex13.github.io/repofilm/.
 2. Dán link dạng `github.com/owner/repo`. Dùng `owner/repo` cũng được.
 3. Bấm **Make it** (Tạo). Bản xem trước phát lặp lại. Click vào đó để tạm dừng hoặc phát tiếp.
-4. Chọn **Wide** (Ngang, 1920x1080) hoặc **Vertical** (Dọc, 1080x1920).
+4. Chọn **Wide** (Ngang, 1920x1080), **Vertical** (Dọc, 1080x1920) hoặc **Square** (Vuông, 1080x1080).
 5. Bấm **Sound** (Âm thanh) để nghe nhạc trong bản xem trước.
 6. Bấm **Download MP4** (Tải MP4).
 
@@ -116,7 +116,7 @@ Trang lấy thông tin repo từ API của GitHub và tải ảnh từ các host
 ## Cách hoạt động
 
 - `repo.js` đọc repo qua API public của GitHub và chọn ra những gì video cần.
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js` vẽ video lên canvas. Mỗi frame chỉ phụ thuộc vào thời gian, nên bản xem trước và bản xuất có hình giống nhau.
 - `sound.js` tạo nhạc nền.
 - `export.js` encode 60 frame mỗi giây bằng WebCodecs và ghi file MP4 bằng mp4-muxer.

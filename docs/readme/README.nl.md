@@ -25,7 +25,7 @@ Download een stille GIF van maximaal 8 seconden voor de README of de hele MP4.
 1. Open https://monlex13.github.io/repofilm/.
 2. Plak een link zoals `github.com/owner/repo`. `owner/repo` werkt ook.
 3. Klik op **Make it** (Maak hem). De preview speelt in een loop. Klik erop om te pauzeren of af te spelen.
-4. Kies **Wide** (Liggend) (1920x1080) of **Vertical** (Staand) (1080x1920).
+4. Kies **Wide** (Liggend) (1920x1080), **Vertical** (Staand) (1080x1920) of **Square** (Vierkant) (1080x1080).
 5. Klik op **Sound** (Geluid) om de muziek in de preview te horen.
 6. Klik op **Download MP4** (MP4 downloaden).
 
@@ -116,7 +116,7 @@ De pagina vraagt de repo op bij de API van GitHub en laadt afbeeldingen van de i
 ## Hoe het werkt
 
 - `repo.js` leest de repo via de publieke API van GitHub en kiest wat de film nodig heeft.
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js` tekent de film op een canvas. Een frame hangt alleen af van de tijd, dus de preview en de export tonen hetzelfde beeld.
 - `sound.js` genereert de soundtrack.
 - `export.js` encodet 60 frames per seconde met WebCodecs en schrijft de MP4 met mp4-muxer.

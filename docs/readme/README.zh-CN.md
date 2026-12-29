@@ -25,7 +25,7 @@
 1. 打开 https://monlex13.github.io/repofilm/。
 2. 粘贴链接，比如 `github.com/owner/repo`。只写 `owner/repo` 也行。
 3. 点 **Make it**（生成）。预览会循环播放，点击画面可以暂停或继续。
-4. 选择 **Wide**（横屏，1920x1080）或 **Vertical**（竖屏，1080x1920）。
+4. 选择 **Wide**（横屏，1920x1080）、**Vertical**（竖屏，1080x1920）或 **Square**（方形，1080x1080）。
 5. 点 **Sound**（声音），可以在预览里听到音乐。
 6. 点 **Download MP4**（下载 MP4）。
 
@@ -116,7 +116,7 @@
 ## 工作原理
 
 - `repo.js` 通过 GitHub 公开 API 读取仓库，挑出视频需要的内容。
-- `gif.js` · GIF89a · 640×360 / 360×640 · 10 fps
+- `gif.js` · GIF89a · 640×360 / 360×640 / 360×360 · 10 fps
 - `film.js` 在 canvas 上绘制视频。每一帧只取决于时间，所以预览和导出的画面一致。
 - `sound.js` 生成配乐。
 - `export.js` 用 WebCodecs 以每秒 60 帧编码，再用 mp4-muxer 写出 MP4。
