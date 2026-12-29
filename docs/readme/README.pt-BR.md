@@ -6,7 +6,15 @@ Cole um link do GitHub e receba um vídeo de lançamento em MP4, feito no seu na
 
 **Teste: https://monlex13.github.io/repofilm/**
 
-![Um vídeo feito pelo repofilm](../film.gif)
+Instale a habilidade para Claude Code e Codex com este comando. Ela gera três MP4 de um projeto público do GitHub. Requer Node.js 22.12+ e Chrome.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![Um vídeo feito pelo repofilm](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [Testar com uma versão](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

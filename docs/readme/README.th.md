@@ -6,7 +6,15 @@
 
 **ลองใช้: https://monlex13.github.io/repofilm/**
 
-![วิดีโอที่สร้างด้วย repofilm](../film.gif)
+ติดตั้งทักษะสำหรับ Claude Code และ Codex ด้วยคำสั่งนี้ เพื่อสร้างไฟล์ MP4 สามขนาดจากโครงการ GitHub สาธารณะ ต้องใช้ Node.js 22.12+ และ Chrome
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![วิดีโอที่สร้างด้วย repofilm](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [ลองดูวิดีโอรุ่นใหม่](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

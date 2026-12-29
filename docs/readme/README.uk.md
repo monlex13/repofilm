@@ -6,7 +6,15 @@
 
 **Спробувати: https://monlex13.github.io/repofilm/**
 
-![Ролик, зроблений у repofilm](../film.gif)
+Попросіть Claude Code або Codex створити відео для публічного проєкту GitHub. Встановіть навичку однією командою. Для трьох MP4 потрібні Node.js 22.12+ і Chrome.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![Ролик, зроблений у repofilm](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [Приклад відео про версію](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

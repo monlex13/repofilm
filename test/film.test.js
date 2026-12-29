@@ -143,3 +143,14 @@ test("Release note that fits one line is not wrapped, 640x360", () => {
   const caption = ctx.calls.filter((call) => call[0] === "fillText").slice(2).map((call) => call[1]);
   assert.deepEqual(caption, [note]);
 });
+
+test("the full topic list settles within the first second in every shape", () => {
+  const topics = ["editor", "open", "tools", "web", "local", "video", "news", "fonts"];
+  for (const [width, height] of [[1920, 1080], [1080, 1920], [1080, 1080]]) {
+    const movie = film({ ...empty, name: "test", topics }, width, height);
+    const ctx = context();
+    movie.draw(ctx, movie.cuts[1] + 0.8);
+    const visible = ctx.calls.filter(([kind, text, x]) => kind === "fillText" && topics.includes(text) && x >= 0 && x < width);
+    assert.deepEqual(visible.map((row) => row[1]), topics.slice(0, width < height ? 8 : 6));
+  }
+});

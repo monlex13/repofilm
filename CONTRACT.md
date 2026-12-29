@@ -2,6 +2,8 @@
 
 Paste a GitHub link, get a launch video as an MP4 or a short GIF. Everything runs in the visitor's browser: no server, no account, no key, no build step. Plain ES modules, no dependencies except vendor/mp4-muxer.mjs 5.2.2.
 
+The optional agent skill reads public metadata and README text with `load(name, tag, { imageLoader })` in Node.js. The image loader bounds downloads by host, size and time. It opens a temporary Chrome profile and renders three local MP4 files at 30 fps by default. It never writes to GitHub. Its independent copy of the site modules and licenses is checked by `test/skill.test.js`.
+
 The optional GitHub Action reads a published release from the current repository. It renders in Chrome on the runner without checking out the repository, then attaches `repofilm.gif` to that release. It never replaces an existing asset. The website does not load the action or use a token.
 
 `load(name, tag = "")` in repo.js returns this object. Every field is always present.

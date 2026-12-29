@@ -216,13 +216,23 @@ export function install(readme, name, owner) {
   return (own || found[0])?.command || "";
 }
 
+export function githubImage(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password && !url.port &&
+      /^(raw|user-images|private-user-images|avatars|camo)[.]githubusercontent[.]com$/.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 function pictures(readme, repo, branch) {
   const found = [...readme.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)[^)]*\)|<img[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1] || m[2]);
   return found.filter((url) => !/shields\.io|badge|star-history|contrib\.rocks|opencollective|\.svg(\?|$)|sponsor/i.test(url)).map((url) => {
     const blob = url.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\/(.+?)(?:\?.*)?$/);
     if (blob) return `https://raw.githubusercontent.com/${blob[1]}/${blob[2]}`;
     return /^https?:/.test(url) ? url : `https://raw.githubusercontent.com/${repo}/${branch}/${url.replace(/^\.?\//, "")}`;
-  }).filter((url) => /^https:\/\/(raw|user-images|private-user-images|avatars|camo)\.githubusercontent\.com/.test(url)).slice(0, 5);
+  }).filter(githubImage).slice(0, 5);
 }
 
 function decode(file) {
@@ -233,7 +243,7 @@ function decode(file) {
   }
 }
 
-export async function load(name, tag = "") {
+export async function load(name, tag = "", { images = true, imageLoader = image } = {}) {
   const repo = await get(name);
   const [languages, people, file, latest] = await Promise.all(tag ? [
     optional(`${name}/languages`), null, null, version(name, tag),
@@ -244,11 +254,11 @@ export async function load(name, tag = "") {
   const total = Object.values(languages || {}).reduce((a, b) => a + b, 0);
   const listed = Array.isArray(people) ? people : [];
   const crowd = listed.filter((p) => p.type === "User");
-  const [avatar, faces, shots] = await Promise.all([
-    tag ? null : image(repo.owner.avatar_url + "&s=400"),
-    Promise.all(crowd.slice(0, 24).map((p) => image(p.avatar_url + "&s=160"))),
-    Promise.all(pictures(readme, repo.full_name, repo.default_branch).map(image)),
-  ]);
+  const [avatar, faces, shots] = images ? await Promise.all([
+    tag ? null : imageLoader(repo.owner.avatar_url + "&s=400"),
+    Promise.all(crowd.slice(0, 24).map((p) => imageLoader(p.avatar_url + "&s=160"))),
+    Promise.all(pictures(readme, repo.full_name, repo.default_branch).map((url) => imageLoader(url))),
+  ]) : [null, [], []];
   return {
     name: repo.name, owner: repo.owner.login, full: repo.full_name,
     about: plain(repo.description || ""), stars: repo.stargazers_count || 0, forks: repo.forks_count || 0,

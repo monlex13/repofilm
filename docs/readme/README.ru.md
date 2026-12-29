@@ -6,7 +6,15 @@
 
 **Попробовать: https://monlex13.github.io/repofilm/**
 
-![Ролик, сделанный в repofilm](../film.gif)
+Попросите Claude Code или Codex сделать ролик для открытого проекта на GitHub. Одна команда устанавливает навык. Для трех MP4 нужны Node.js 22.12+ и Chrome.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![Ролик, сделанный в repofilm](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [Пример ролика о версии](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

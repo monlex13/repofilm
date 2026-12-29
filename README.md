@@ -1,12 +1,28 @@
+# repofilm
+
+**“Make a video for this project.”** Install the skill for Claude Code and Codex.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![Six project trailers showing names, screenshots and GitHub stars](docs/skill.gif)](docs/skill.mp4)
+
+Example films made from public GitHub data. Not affiliated with these projects.
+
+[Watch the six-film montage](docs/skill.mp4) · [Try it in your browser](https://monlex13.github.io/repofilm/) · [Skill instructions](skills/repofilm/SKILL.md)
+
+## Make your first film
+
+Open a new assistant session in the project and ask **“Make a video for pallets/flask.”** You can also paste a GitHub release URL. To run it directly from the project directory, use
+
+```sh
+node .agents/skills/repofilm/scripts/repofilm.mjs pallets/flask
+```
+
+One run creates a fresh `repofilm-*` folder and prints the paths to `wide.mp4` (1920×1080), `vertical.mp4` (1080×1920) and `square.mp4` (1080×1080). Add `--size square` to make just one or `--out my-film` to name a new folder. Existing folders are never overwritten.
+
 English | [简体中文](docs/readme/README.zh-CN.md) | [繁體中文](docs/readme/README.zh-TW.md) | [日本語](docs/readme/README.ja.md) | [한국어](docs/readme/README.ko.md) | [Español](docs/readme/README.es.md) | [Português](docs/readme/README.pt-BR.md) | [Français](docs/readme/README.fr.md) | [Italiano](docs/readme/README.it.md) | [Deutsch](docs/readme/README.de.md) | [Nederlands](docs/readme/README.nl.md) | [Polski](docs/readme/README.pl.md) | [Türkçe](docs/readme/README.tr.md) | [Русский](docs/readme/README.ru.md) | [Українська](docs/readme/README.uk.md) | [Bahasa Indonesia](docs/readme/README.id.md) | [Tiếng Việt](docs/readme/README.vi.md) | [हिन्दी](docs/readme/README.hi.md) | [العربية](docs/readme/README.ar.md) | [فارسی](docs/readme/README.fa.md) | [ไทย](docs/readme/README.th.md)
-
-# A launch video for any GitHub repo
-
-Paste a GitHub link and get a launch video as an MP4, made in your browser.
-
-**Try it: https://monlex13.github.io/repofilm/**
-
-![A film made by repofilm](docs/film.gif)
 
 ## [Try a release](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
@@ -96,6 +112,13 @@ Each item needs 4 to 43 characters. Questions, items with arrows and items that 
 
 If you want a film with your own story, design or footage, use one of the other two.
 
+## Skill limitations
+
+- Tested on Linux and macOS. Windows is untested. Install with Git and npm. Rendering requires Node.js 22.12+ and a local Chrome or Chromium with WebCodecs. Set `REPOFILM_CHROME` to the browser executable if needed.
+- The skill reads public repository data through the GitHub API without a token. Rate limits apply. It never runs project code or README commands.
+- Pictures come only from approved `githubusercontent.com` hosts. Downloads share an eight-second window and a 12 MiB budget, with at most 4 MiB per file. Redirects, unsupported images and failed downloads are skipped. The film may omit a picture or contributor scene.
+- The skill renders MP4 at 30 fps. Use the browser for GIFs or a live preview. Check fonts, pictures and the right to share them before publishing.
+
 ## What it can't do
 
 - Edit up to three changes. Your edits stay in this browser and are left out of the link.
@@ -145,6 +168,12 @@ node --test
 ```
 
 The tests have no dependencies and don't use the network.
+
+## Sample credits
+
+The opening montage uses short excerpts from six local renders. Each tile shows a different project. The fzf and DB Browser for SQLite clips use saved public metadata and README pictures. Star counts reflect the render date and animate up to the recorded value. Project names, logos and README images belong to their respective owners.
+
+[Plotly.js](https://github.com/plotly/plotly.js) · [Typst](https://github.com/typst/typst) · [Helix](https://github.com/helix-editor/helix) · [DB Browser for SQLite](https://github.com/sqlitebrowser/sqlitebrowser) · [Hoppscotch](https://github.com/hoppscotch/hoppscotch) · [fzf](https://github.com/junegunn/fzf)
 
 ## License
 

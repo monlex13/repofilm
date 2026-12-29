@@ -6,7 +6,15 @@ GitHub のリンクを貼ると、リリース紹介動画が MP4 で手に入�
 
 **試す: https://monlex13.github.io/repofilm/**
 
-![repofilm で作った動画](../film.gif)
+Claude Code または Codex に公開 GitHub プロジェクトの動画を依頼できます。次のコマンドでスキルを導入すると、3 サイズの MP4 を作れます。Node.js 22.12 以上と Chrome が必要です。
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![repofilm で作った動画](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [リリース動画を試す](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

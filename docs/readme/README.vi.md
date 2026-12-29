@@ -6,7 +6,15 @@ Dán link GitHub là có video ra mắt dạng MP4, tạo ngay trong trình duy�
 
 **Dùng thử: https://monlex13.github.io/repofilm/**
 
-![Video tạo bằng repofilm](../film.gif)
+Dùng lệnh sau để cài kỹ năng cho Claude Code và Codex. Kỹ năng tạo ba tệp MP4 từ dự án GitHub công khai. Cần Node.js 22.12+ và Chrome.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![Video tạo bằng repofilm](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [Thử video bản phát hành](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

@@ -4,6 +4,8 @@ A GitHub link goes in, a launch video (MP4) comes out. All of it runs in the bro
 
 The optional GitHub Action in `action/` uses the same renderer in Chrome on a hosted Linux runner. Keep its entry point separate from the website.
 
+The optional skill runs a separate local Chrome process. Keep its entry point in `skills/repofilm/scripts/repofilm.mjs`. Run `node sync-skill.mjs` after editing a shared module, font or license. The installer copies only the skill folder. Change shared files at the root before syncing.
+
 ## Files
 - `index.html`: page, preview, buttons
 - `repo.js`: `parse`, `load`, and README readers (`features`, `install`, `codeSample`)

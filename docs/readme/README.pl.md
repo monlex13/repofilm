@@ -6,7 +6,15 @@ Wklej link do GitHuba i dostań film na premierę w MP4, zrobiony w twojej przeg
 
 **Wypróbuj: https://monlex13.github.io/repofilm/**
 
-![Film zrobiony przez repofilm](../film.gif)
+Zainstaluj tę umiejętność dla Claude Code i Codex jednym poleceniem. Z publicznego projektu GitHub powstaną trzy pliki MP4. Potrzebujesz Node.js 22.12+ i Chrome.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![Film zrobiony przez repofilm](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [Wypróbuj na przykładzie wydania](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

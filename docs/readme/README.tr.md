@@ -6,7 +6,15 @@ Bir GitHub linki yapıştırın, tarayıcınızda hazırlanan MP4 formatında bi
 
 **Deneyin: https://monlex13.github.io/repofilm/**
 
-![repofilm ile yapılmış bir film](../film.gif)
+Claude Code ve Codex için bu beceriyi tek komutla kurun. Herkese açık bir GitHub projesinden üç MP4 dosyası oluşturur. Node.js 22.12+ ve Chrome gerekir.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![repofilm ile yapılmış bir film](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [Bir sürüm deneyin](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

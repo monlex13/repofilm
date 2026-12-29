@@ -6,7 +6,15 @@ GitHub लिंक पेस्ट करें और MP4 में लॉन�
 
 **आज़माएँ: https://monlex13.github.io/repofilm/**
 
-![repofilm से बना एक वीडियो](../film.gif)
+इस कमांड से Claude Code और Codex के लिए स्किल जोड़ें। सार्वजनिक GitHub प्रोजेक्ट से तीन MP4 बनेंगे। Node.js 22.12+ और Chrome चाहिए।
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![repofilm से बना एक वीडियो](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [रिलीज़ का नमूना देखें](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

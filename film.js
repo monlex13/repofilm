@@ -200,13 +200,13 @@ export function film(repo, width, height) {
     });
   } else if (topics.length >= 3) {
     const list = topics.slice(0, tall ? 8 : 6);
-    scene("topics", 1.6 + list.length * 0.35, PAPER, (ctx, t, dx) => {
+    scene("topics", 1.25 + list.length * 0.23, PAPER, (ctx, t, dx) => {
       const step = (height - pad * 2) / list.length;
       ctx.textBaseline = "middle";
       list.forEach((topic, i) => {
         const { size, lines } = fit(ctx, topic, box, step * 0.95, Math.min(step * 0.88, 280 * unit), { least: 44 * unit });
         const longest = Math.max(...lines.map((l) => ctx.measureText(l).width));
-        const x = mix(i % 2 ? width : -longest - pad, pad, slide((t - i * 0.16) / 0.7)) + dx;
+        const x = mix(i % 2 ? width : -longest - pad, pad, slide((t + 0.06 - i * 0.055) / 0.39)) + dx;
         ctx.fillStyle = INK;
         lines.forEach((line, row) => write(ctx, line, x, pad + step * (i + 0.5) + (row - (lines.length - 1) / 2) * size * 1.08));
       });

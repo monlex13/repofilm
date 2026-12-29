@@ -6,7 +6,15 @@ Füg einen GitHub-Link ein und du bekommst ein Launch-Video als MP4, erzeugt in 
 
 **Ausprobieren: https://monlex13.github.io/repofilm/**
 
-![Ein mit repofilm erstellter Film](../film.gif)
+Mit diesem Befehl installierst du den Skill für Claude Code und Codex. Er erstellt aus einem öffentlichen GitHub-Projekt drei MP4-Dateien. Du brauchst Node.js 22.12+ und Chrome.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![Ein mit repofilm erstellter Film](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [Eine Version ausprobieren](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

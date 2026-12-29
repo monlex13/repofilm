@@ -6,7 +6,15 @@ Tempel link GitHub dan dapatkan video peluncuran berupa MP4, dibuat langsung di 
 
 **Coba: https://monlex13.github.io/repofilm/**
 
-![Video buatan repofilm](../film.gif)
+Pasang keterampilan untuk Claude Code dan Codex dengan perintah ini. Hasilnya tiga MP4 dari proyek GitHub publik. Memerlukan Node.js 22.12+ dan Chrome.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![Video buatan repofilm](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [Coba contoh rilis](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

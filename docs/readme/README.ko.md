@@ -6,7 +6,15 @@ GitHub 링크를 붙여 넣으면 출시 영상을 MP4로 받을 수 있습니�
 
 **사용해 보기: https://monlex13.github.io/repofilm/**
 
-![repofilm으로 만든 영상](../film.gif)
+Claude Code 또는 Codex에 공개 GitHub 프로젝트의 영상을 요청하세요. 아래 명령으로 스킬을 설치하면 세 가지 크기의 MP4를 만들 수 있습니다. Node.js 22.12 이상과 Chrome이 필요합니다.
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![repofilm으로 만든 영상](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [릴리스 영상 예시 보기](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 

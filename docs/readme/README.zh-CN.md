@@ -6,7 +6,15 @@
 
 **试一试：https://monlex13.github.io/repofilm/**
 
-![用 repofilm 生成的视频](../film.gif)
+让 Claude Code 或 Codex 为公开的 GitHub 项目生成三个尺寸的 MP4。用以下命令安装技能。需要 Node.js 22.12+ 和 Chrome。
+
+```sh
+npx -y skills add monlex13/repofilm --skill repofilm -a claude-code -a codex -y
+```
+
+[![用 repofilm 生成的视频](../skill.gif)](../skill.mp4)
+
+[MP4](../skill.mp4) · [CLI](../../README.md#make-your-first-film) · [Linux / macOS](../../README.md#skill-limitations)
 
 ## [试用版本视频](https://monlex13.github.io/repofilm/#monlex13/use-by/releases/tag/v0.3.0)
 
